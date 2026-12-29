@@ -108,8 +108,8 @@ export const sent: string[] = [];
 const server = createServer((request, response) => {
   if (!request.url!.startsWith(SITE)) return serve(request.url!, response);
   const file = join(root, "dist-web", request.url!.slice(SITE.length) || "index.html");
-  if (!existsSync(file) || (fault.broken && file.endsWith(".onnx.gz"))) return response.writeHead(404).end();
-  if (/worker-|\.wasm|\.onnx/.test(file)) sent.push(file);
+  if (!existsSync(file) || (fault.broken && file.endsWith(".wasm.gz"))) return response.writeHead(404).end();
+  if (/worker-|\.wasm/.test(file)) sent.push(file);
   // As GitHub Pages does.
   response.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream", "cache-control": "max-age=600" }).end(readFileSync(file));
 }).listen(0, "127.0.0.1");

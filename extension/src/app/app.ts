@@ -108,12 +108,9 @@ async function show(request: Omit<Request, "id">) {
 
 /** Whether the browser still has the model from an earlier visit in its own cache. */
 async function cached(): Promise<boolean> {
-  const has = async (path: string) => {
-    const response = await fetch(path, { cache: "only-if-cached", mode: "same-origin" });
-    void response.body?.cancel();
-    return response.ok;
-  };
-  return (await Promise.all([files.runtime, files.model].map((path) => has(path).catch(() => false)))).every(Boolean);
+  const response = await fetch(files.detector, { cache: "only-if-cached", mode: "same-origin" }).catch(() => null);
+  void response?.body?.cancel();
+  return !!response?.ok;
 }
 
 /** Asks before the first picture makes the page download the model. */

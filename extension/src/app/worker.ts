@@ -1,20 +1,15 @@
-import * as ort from "onnxruntime-web/wasm";
 import type { Candidate, Corners } from "../vision/board.ts";
 import type { Net } from "../vision/detect.ts";
 import { fromRgba, type Gray } from "../vision/image.ts";
+import { open } from "../vision/net.ts";
 import { decide, locate, scan, type Scan } from "../vision/read.ts";
 import { files, type Reply, type Request } from "./messages.ts";
 
-const web = self.location.protocol !== "chrome-extension:";
-const at = (path: string) => new URL(path, self.location.href).href;
-ort.env.wasm.wasmPaths = { mjs: at(files.loader), wasm: at(files.runtime) };
-ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency) : 1;
-
-/** The web edition keeps its large files compressed, whatever its server does. Their names change with their content. */
+/** The web edition keeps this large file compressed, whatever its server does. Its name changes with its content. */
 async function unpacked(path: string): Promise<ArrayBuffer> {
-  let response = await fetch(at(path), { cache: "force-cache" });
+  let response = await fetch(path, { cache: "force-cache" });
   // The cache remembers failures as well.
-  if (!response.ok) response = await fetch(at(path), { cache: "reload" });
+  if (!response.ok) response = await fetch(path, { cache: "reload" });
   if (!response.ok) throw new Error(`${path}: ${response.status}`);
   const packed = await response.arrayBuffer();
   // Some servers have the browser unpack such files on the way.
@@ -23,22 +18,10 @@ async function unpacked(path: string): Promise<ArrayBuffer> {
   return new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
 }
 
-async function start(): Promise<ort.InferenceSession> {
-  const options = { executionProviders: ["wasm"] };
-  if (!web) return ort.InferenceSession.create(at(files.model), options);
-  const [runtime, model] = await Promise.all([files.runtime, files.model].map(unpacked));
-  ort.env.wasm.wasmBinary = runtime;
-  return ort.InferenceSession.create(model, options);
-}
-
-const session = start();
+const opened = unpacked(files.detector).then(open);
 // Whoever asks for a reading hears of a failure.
-session.catch(() => {});
-
-const net: Net = async ({ w, h, d }) => {
-  const { maps } = await (await session).run({ image: new ort.Tensor("float32", Float32Array.from(d), [1, 1, h, w]) });
-  return maps.data as Float32Array;
-};
+opened.catch(() => {});
+const net: Net = async (image) => (await opened)(image);
 
 let image: Gray | null = null;
 let boards: Candidate[] = [];

@@ -45,5 +45,5 @@ export type Picked = { type: "picked"; shot: Shot } | { type: "photograph" };
  * On the web they carry a hash of their content, so that a page left open
  * during an update never mixes old and new ones.
  */
-declare const FILES: { worker: string; loader: string; runtime: string; model: string };
+declare const FILES: { worker: string; detector: string };
 export const files = FILES;

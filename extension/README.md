@@ -4,15 +4,18 @@
 
 ## 組み立てと読み込み
 
+Node.js のほかに Rust が必要です。
+
 ```sh
+rustup target add wasm32-unknown-unknown
 cd extension
 npm ci --ignore-scripts
 npm run build
 ```
 
-`dist/` に拡張、`dist-web/` にウェブ版ができます。どちらも `model/detector.onnx` を同梱します。
+`dist/` に拡張、`dist-web/` にウェブ版ができます。どちらにも、モデル `model/detector.onnx` の重みと計算のプログラムを1つの WebAssembly にまとめて入れます。
 
-Chrome の `chrome://extensions` でデベロッパーモードを有効にし、「パッケージ化されていない拡張機能を読み込む」から `extension/dist` を選びます。ウェブ版は静的なファイルだけなので、`dist-web/` を任意の HTTP サーバーで配信すれば動きます。初めて画像を入れたときに確認を出し、同意があれば約8MBのデータをダウンロードします。`main` への push では、GitHub Actions が GitHub Pages に公開します。
+Chrome の `chrome://extensions` でデベロッパーモードを有効にし、「パッケージ化されていない拡張機能を読み込む」から `extension/dist` を選びます。ウェブ版は静的なファイルだけなので、`dist-web/` を任意の HTTP サーバーで配信すれば動きます。初めて画像を入れたときに確認を出し、同意があれば約4MBのデータをダウンロードします。`main` への push では、GitHub Actions が GitHub Pages に公開します。
 
 ## 拡張の使い方
 
@@ -32,6 +35,8 @@ Chrome の `chrome://extensions` でデベロッパーモードを有効にし�
 | 場所 | 役割 |
 | --- | --- |
 | `src/vision/` | `tools/reader.py` の移植。盤の検出、文字の検出、持ち駒の組み立てと検算 |
+| `src/vision/net.rs` | モデルの計算。層の構成は `tools/model.py` と同じにする |
+| `detector.ts` | モデルの重みを取り出し、`net.rs` に埋め込んで組み立てる |
 | `src/shogi/` | 局面、残り駒の計算、SFEN と KIF |
 | `src/app/state.ts` | 確認と修正の状態。画面の部品を含まない |
 | `src/app/` のほかのファイル | 撮影、図の選択、確認画面、推論用の Worker |

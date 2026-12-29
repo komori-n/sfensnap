@@ -189,7 +189,7 @@ try {
   const svg = await page.locator("#game svg").screenshot();
   await fresh.setInputFiles("#file", { name: "a.png", mimeType: "image/png", buffer: svg });
   await fresh.waitForFunction(() => /読み取りました/.test(document.getElementById("progress")!.textContent!), null, { timeout: 30000 });
-  console.log("offline:", await fresh.textContent("#progress"), "threads allowed:", await fresh.evaluate(() => crossOriginIsolated));
+  console.log("offline:", await fresh.textContent("#progress"));
   await context.setOffline(false);
 
   // The page for the web takes a dropped picture and asks no other server for anything.

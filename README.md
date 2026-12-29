@@ -42,4 +42,4 @@
 
 ## ライセンス
 
-ソースコードと学習済みモデル `model/detector.onnx` は [MIT License](LICENSE) で公開しています。同梱するソフトウェアと、学習に使った素材のライセンスは [THIRD_PARTY.txt](extension/static/THIRD_PARTY.txt) を参照してください。
+ソースコードと学習済みモデル `model/detector.onnx` は [MIT License](LICENSE) で公開しています。学習に使った素材のライセンスは [THIRD_PARTY.txt](extension/static/THIRD_PARTY.txt) を参照してください。
