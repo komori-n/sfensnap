@@ -35,9 +35,15 @@ export interface Shot {
 
 /** Starts the key of each shot, so that shots from several tabs keep apart. */
 export const SHOT = "shot-";
-/** Opens the page when a shot was too large to hand over. */
+/** Opens the page when a shot could not be taken or handed over. */
 export const LOST = "lost";
-export type Picked = { type: "picked"; shot: Shot } | { type: "again" };
+export type Picked = { type: "picked"; shot: Shot } | { type: "photograph" };
 
-/** The large files that the page for the web downloads: the runtime and the model. */
-export const PACKED = ["./ort/ort-wasm-simd-threaded.wasm.gz", "./detector.onnx.gz"];
+/**
+ * Names of the files that the page loads later, set by the build.
+ *
+ * On the web they carry a hash of their content, so that a page left open
+ * during an update never mixes old and new ones.
+ */
+declare const FILES: { worker: string; loader: string; runtime: string; model: string };
+export const files = FILES;

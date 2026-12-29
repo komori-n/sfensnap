@@ -7,7 +7,7 @@
   "permissions": ["activeTab", "scripting", "storage"],
   "background": { "service_worker": "background.js", "type": "module" },
   "action": { "default_title": "局面図を読み取る", "default_icon": { "32": "icon32.png", "128": "icon128.png" } },
-  "icons": { "32": "icon32.png", "128": "icon128.png" },
+  "icons": { "32": "icon32.png", "48": "icon48.png", "128": "icon128.png" },
   "commands": { "_execute_action": { "suggested_key": { "default": "Alt+Shift+S" } } },
   "content_security_policy": {
     "extension_pages": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' data:; img-src 'self' blob: data:; style-src 'self'"

@@ -27,13 +27,15 @@ body.over #empty, body.over #source { outline: 3px dashed var(--accent); outline
 #empty .lead { color: var(--accent); font-size: 1.15rem; font-weight: 600; margin-top: 0; }
 #empty h2 { margin-top: 1.2rem; }
 #empty li { margin: 0.3rem 0; }
-#empty a { color: var(--accent); }
+footer { padding: 0 1rem 1rem; text-align: center; font-size: 0.85rem; }
+footer a { color: var(--accent); }
 #source { flex: 1 1 380px; max-width: 760px; }
 #result { flex: 0 1 560px; }
 #source, #result { min-width: 0; }
 #picture { position: relative; line-height: 0; }
 #picture canvas { max-width: 100%; max-height: 78vh; }
-#overlay { position: absolute; inset: 0 auto auto 0; touch-action: none; cursor: crosshair; }
+#overlay { position: absolute; inset: 0 auto auto 0; touch-action: pan-y pinch-zoom; cursor: crosshair; }
+#overlay.trimming, #overlay circle { touch-action: none; }
 #overlay .frame { fill: none; stroke: #1677ff; stroke-width: 2; }
 #overlay .other { fill: transparent; stroke: #1677ff; stroke-dasharray: 5 5; cursor: pointer; }
 #overlay circle { fill: #1677ff; stroke: #fff; stroke-width: 2; cursor: move; }
@@ -62,6 +64,7 @@ fieldset.open, .hand.open { border-color: var(--alert); box-shadow: 0 0 0 2px va
 #board { display: grid; grid-template-columns: 1.2rem repeat(9, 1fr) 1.5rem; flex: 0 1 365px; min-width: 0; aspect-ratio: 11.2 / 10.4; }
 #board .label { color: var(--accent); display: grid; place-items: center; font-size: 0.75rem; }
 #board button { padding: 0; border: 1px solid var(--grid); border-radius: 0; margin: 0 -1px -1px 0; background: var(--square); color: inherit; font-size: 1.3rem; font-family: "Noto Serif CJK JP", serif; line-height: 1; }
+#board button:focus-visible { position: relative; z-index: 1; }
 #board button.doubt { background: var(--alert); }
 #board .w { display: inline-block; rotate: 180deg; }
 #issues { margin: 0.5rem 0; padding-left: 1.2rem; }

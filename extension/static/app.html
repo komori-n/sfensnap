@@ -45,7 +45,6 @@
         </ul>
         <p>成銀、成桂、成香は字の形が似ていて、取り違えることがあります。読み取りに自信があっても間違えることがあるので、コピーする前に確認してください。</p>
         <p>取得画像を外部へ送信せず、お使いのブラウザ上でのみ処理をします。</p>
-        <p class="note"><a href="privacy.html">プライバシーポリシー</a>　<a href="THIRD_PARTY.txt">使用しているソフトウェアと素材</a></p>
       </section>
       <section id="source" hidden>
         <h2>元の図</h2>
@@ -53,6 +52,7 @@
         <p id="tip" class="tip">青い枠が盤に合わないときは、四隅の丸を動かすか、図の盤を囲むようにドラッグしてください。</p>
         <button id="reread" type="button">この枠で読み直す</button>
         <button id="trim" type="button">画像を切り抜き直す</button>
+        <button id="undo" type="button" hidden>直した内容に戻す</button>
       </section>
       <section id="result" hidden>
         <fieldset id="view">
@@ -66,7 +66,7 @@
           <label><input type="radio" name="turn" value="w" />後手</label>
           <span id="turnNote" class="note"></span>
         </fieldset>
-        <div id="handW" class="hand" role="group" aria-label="後手の持ち駒"></div>
+        <div id="handW" tabindex="-1" class="hand" role="group" aria-label="後手の持ち駒"></div>
         <div id="boardArea">
           <div id="board" role="group" aria-label="盤面"></div>
           <div id="boardTools">
@@ -74,7 +74,7 @@
             <button id="acceptBoard" type="button" hidden>黄色のマスを<wbr />確認した</button>
           </div>
         </div>
-        <div id="handB" class="hand" role="group" aria-label="先手の持ち駒"></div>
+        <div id="handB" tabindex="-1" class="hand" role="group" aria-label="先手の持ち駒"></div>
         <ul id="issues" aria-live="polite"></ul>
         <div id="output">
           <code id="sfen"></code>
@@ -85,6 +85,7 @@
         </div>
       </section>
     </main>
+    <footer><a href="privacy.html">プライバシーポリシー</a>　<a href="THIRD_PARTY.txt">使用しているソフトウェアと素材</a></footer>
     <!-- web -->
     <dialog id="consent" aria-labelledby="consentTitle">
       <form method="dialog">

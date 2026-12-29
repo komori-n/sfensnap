@@ -2,7 +2,7 @@ import type { Candidate, Corners } from "../vision/board.ts";
 import { BASE, PIECES } from "../vision/chars.ts";
 import type { Point } from "../vision/image.ts";
 import { KINDS, toKif, toSfen, type Owner, type Piece } from "../shogi/position.ts";
-import { LOST, PACKED, SHOT, type Reply, type Request, type Shot } from "./messages.ts";
+import { LOST, SHOT, files, type Reply, type Request, type Shot } from "./messages.ts";
 import {
   MOST, acceptBoard, acceptHand, blankState, fromReading, handsOf, hints, issues, missing, setHand, setSquare, setTurn, swapHands, takeMissing, toPosition,
   turnAround, type State,
@@ -35,42 +35,60 @@ let asRead: State | null = null;
 /** Readings under way, during which nothing can be changed or copied. */
 let busy = 0;
 
+/** The picture that readings are about, for a worker that has not got it. */
+let pictured: Pick<Request, "image" | "near"> = {};
+let fed = false;
+/** Requests that the worker still has to answer. */
+const waiting = new Map<number, { resolve(reply: Reply | null): void; reject(error: Error): void }>();
+/** What the user had corrected before the last reading replaced it. */
+let undo: { state: State; asRead: State | null; boards: Candidate[]; corners: Corners | null; about: string; area: Area } | null = null;
+
+function begin(): Worker {
+  const current = new Worker(files.worker, { type: "module" });
+  const fail = () => {
+    if (worker !== current) return;
+    // With the next request everything is tried again.
+    current.terminate();
+    worker = null;
+    ready = fed = false;
+    for (const { reject } of waiting.values()) reject(new Error("データを読み込めませんでした。ページを読み込み直すか、もう一度お試しください"));
+    waiting.clear();
+  };
+  current.onerror = fail;
+  current.onmessage = ({ data }: MessageEvent<Reply>) => {
+    if (data.error && !ready) return fail();
+    const request = waiting.get(data.id);
+    waiting.delete(data.id);
+    ready ||= !!data.reading;
+    if (data.error) request?.reject(new Error(data.error));
+    // A newer picture has replaced this one.
+    else request?.resolve(data.id === serial ? data : null);
+  };
+  return current;
+}
+
 function ask(request: Omit<Request, "id">): Promise<Reply | null> {
   const id = ++serial;
-  const current = (worker ??= new Worker("worker.js", { type: "module" }));
-  current.postMessage({ ...request, id });
-  return new Promise((resolve, reject) => {
-    const fail = (reason: string) => {
-      // A failed download is tried again with the next picture.
-      if (!ready && worker === current) {
-        current.terminate();
-        worker = null;
-      }
-      reject(new Error(reason));
-    };
-    current.addEventListener("error", () => fail("データを読み込めませんでした"), { once: true });
-    const listen = ({ data }: MessageEvent<Reply>) => {
-      if (data.id !== id) return;
-      current.removeEventListener("message", listen);
-      if (data.error) return fail(data.error);
-      ready ||= !!data.reading;
-      // A newer picture has replaced this one.
-      resolve(id === serial ? data : null);
-    };
-    current.addEventListener("message", listen);
-  });
+  worker ??= begin();
+  if (request.image) pictured = { image: request.image, near: request.near };
+  const full = fed ? request : { ...pictured, corners: corners ?? undefined, ...request };
+  fed = true;
+  worker.postMessage({ ...full, id });
+  return new Promise((resolve, reject) => waiting.set(id, { resolve, reject }));
 }
 
 const progress = (text: string) => void ($("progress").textContent = text);
 
 async function show(request: Omit<Request, "id">) {
-  progress(ready || location.protocol === "chrome-extension:" ? "読み取っています…" : "データをダウンロードして読み取っています…");
+  progress(ready || location.protocol === "chrome-extension:" ? "読み取っています…" : "データを読み込んで、読み取っています…");
   document.body.setAttribute("aria-busy", "true");
+  $<HTMLDialogElement>("palette").close();
   busy++;
   $("result").inert = true;
   try {
     const reply = await ask(request);
     if (!reply) return;
+    if (state && edited) undo = { state, asRead, boards, corners, about, area };
     ({ boards, corners } = reply);
     state = reply.reading ? fromReading(reply.reading, about) : blankState();
     asRead = reply.reading ? state : null;
@@ -79,6 +97,7 @@ async function show(request: Omit<Request, "id">) {
     draw();
   } catch (error) {
     progress(`読み取れませんでした: ${(error as Error).message}`);
+    drawOverlay();
   } finally {
     if (!--busy) {
       document.body.removeAttribute("aria-busy");
@@ -94,28 +113,36 @@ async function cached(): Promise<boolean> {
     void response.body?.cancel();
     return response.ok;
   };
-  return (await Promise.all(PACKED.map((path) => has(path).catch(() => false)))).every(Boolean);
+  return (await Promise.all([files.runtime, files.model].map((path) => has(path).catch(() => false)))).every(Boolean);
 }
 
 /** Asks before the first picture makes the page download the model. */
 async function agree(): Promise<boolean> {
   const dialog = $<HTMLDialogElement>("consent");
   if (agreed ||= await cached()) return true;
-  if (dialog.open) return false;
-  dialog.returnValue = "";
-  dialog.showModal();
+  if (!dialog.open) {
+    dialog.returnValue = "";
+    dialog.showModal();
+  }
   return new Promise((resolve) => dialog.addEventListener("close", () => resolve((agreed = dialog.returnValue === "yes")), { once: true }));
 }
+
+/** Pictures received so far. */
+let loads = 0;
 
 async function load(blob: Blob, near?: Point, text = "", crop?: Area) {
   const bitmap = await createImageBitmap(blob).catch(() => null);
   if (!bitmap) return progress("画像として開けませんでした");
-  if (!(await agree())) return;
+  const turn = ++loads;
+  // Only the last of several pictures counts.
+  if (!(await agree()) || turn !== loads) return;
+  undo = null;
+  state = null;
   about = text;
   const canvas = document.createElement("canvas");
   // A page seldom has more pixels; larger pictures gain nothing from them.
   const scale = Math.min(1, 4000 / Math.max(bitmap.width, bitmap.height));
-  [canvas.width, canvas.height] = [Math.round(bitmap.width * scale), Math.round(bitmap.height * scale)];
+  [canvas.width, canvas.height] = [bitmap.width, bitmap.height].map((v) => Math.max(1, Math.round(v * scale)));
   const context = canvas.getContext("2d")!;
   context.fillStyle = "#fff";
   context.fillRect(0, 0, canvas.width, canvas.height);
@@ -136,6 +163,7 @@ function paint([x, y, w, h]: Area) {
 
 /** Reads one part of the picture. */
 async function use(part: Area, near?: Point) {
+  if (state && edited) undo = { state, asRead, boards, corners, about, area };
   area = part;
   state = null;
   boards = [];
@@ -144,6 +172,27 @@ async function use(part: Area, near?: Point) {
   trim(false);
   draw();
   await show({ image: context.getImageData(0, 0, part[2], part[3]), near });
+}
+
+/** Reads another part, to which the caption of the picked one need not belong. */
+async function recut(part: Area) {
+  const reading = use(part);
+  about = "";
+  await reading;
+}
+
+/** Takes back a reading that replaced what the user had corrected. */
+function restore() {
+  if (!undo) return;
+  ({ state, asRead, boards, corners, about, area } = undo);
+  undo = null;
+  edited = true;
+  const context = paint(area);
+  pictured = { image: context.getImageData(0, 0, area[2], area[3]) };
+  fed = false;
+  trim(false);
+  progress("直した内容に戻しました");
+  draw();
 }
 
 function trim(on: boolean) {
@@ -166,6 +215,7 @@ function change(next: State, touched = true) {
 function draw() {
   drawOverlay();
   $("result").hidden = !state;
+  $("undo").hidden = !undo;
   if (!state) return;
   const pending = new Set(issues(state).map((i) => i.field));
   for (const [name, value] of [["view", state.directed && (state.flip ? "w" : "b")], ["turn", state.turn]])
@@ -273,6 +323,7 @@ function drawHand(current: State, owner: Owner, open: boolean) {
     const step = (by: number) => change(set((handsOf(state!)[owner][k] ?? 0) + by));
     const count = Object.assign(document.createElement("input"), { type: "number", min: "0", max: String(MOST), value: String(n), ariaLabel: `${k}の枚数` });
     // Replacing this editor while it is in use would swallow the next click.
+    count.onchange = () => void (count.value = String(handsOf(state!)[owner][k] ?? 0));
     count.oninput = () => {
       if (Number(count.value) > MOST) count.value = String(MOST);
       state = set(Math.max(0, Math.trunc(Number(count.value)) || 0));
@@ -292,9 +343,11 @@ function drawHand(current: State, owner: Owner, open: boolean) {
   }
   box.classList.toggle("open", open);
   // Drawing anew must not take the keyboard away from the count being changed.
-  const focused = box.contains(document.activeElement) ? document.activeElement!.ariaLabel : null;
+  const had = box.contains(document.activeElement);
+  const focused = had ? document.activeElement!.ariaLabel : null;
   box.replaceChildren(title, kinds);
-  if (focused) [...box.querySelectorAll<HTMLElement>("[aria-label]")].find((e) => e.ariaLabel === focused)?.focus();
+  // A button that settles something goes away with it.
+  if (had) ([...box.querySelectorAll<HTMLElement>("[aria-label]")].find((e) => focused && e.ariaLabel === focused) ?? box).focus({ preventScroll: true });
 }
 
 function choose(i: number, place: string) {
@@ -340,8 +393,7 @@ function drawOverlay(box?: [Point, Point]) {
   const parts: SVGElement[] = [];
   const near = (a: Corners, b: Corners) => Math.hypot(a[0][0] - b[0][0], a[0][1] - b[0][1]) < 0.3 * Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]);
   for (const board of boards.filter((b) => !trimming && b.score > 0.4 && !(corners && near(b.corners, corners)))) {
-    const other = make("polygon", { points: outline(board.corners), class: "other", "vector-effect": "non-scaling-stroke" });
-    other.addEventListener("click", () => void show({ corners: board.corners }));
+    const other = make("polygon", { points: outline(board.corners), class: "other", "data-board": boards.indexOf(board), "vector-effect": "non-scaling-stroke" });
     parts.push(other);
   }
   if (trimming && !box) box = [[area[0], area[1]], [area[0] + area[2], area[1] + area[3]]];
@@ -354,7 +406,9 @@ function drawOverlay(box?: [Point, Point]) {
     parts.push(make("rect", { x: Math.min(a, c), y: Math.min(b, d), width: Math.abs(c - a), height: Math.abs(d - b), class: "drawn", "vector-effect": "non-scaling-stroke" }));
   }
   svg.replaceChildren(...parts);
-  $<HTMLButtonElement>("reread").disabled = !corners || trimming;
+  $<HTMLButtonElement>("reread").disabled = trimming || (!corners && !!state);
+  $("reread").textContent = corners ? "この枠で読み直す" : "もう一度読み取る";
+  svg.classList.toggle("trimming", trimming);
 }
 
 function watchOverlay() {
@@ -364,10 +418,11 @@ function watchOverlay() {
     const r = canvas.getBoundingClientRect();
     return [((event.clientX - r.x) * canvas.width) / r.width, ((event.clientY - r.y) * canvas.height) / r.height];
   };
-  let drag: { corner: number } | { from: Point; to: Point } | null = null;
+  let drag: { corner: number } | { from: Point; to: Point; board: string | null; still: boolean } | null = null;
   svg.addEventListener("pointerdown", (event) => {
     const corner = (event.target as Element).getAttribute("data-corner");
-    drag = corner !== null ? { corner: Number(corner) } : { from: at(event), to: at(event) };
+    if (event.button) return;
+    drag = corner !== null ? { corner: Number(corner) } : { from: at(event), to: at(event), board: (event.target as Element).getAttribute("data-board"), still: true };
     if (corner !== null) svg.setPointerCapture(event.pointerId);
   });
   svg.addEventListener("pointermove", (event) => {
@@ -377,23 +432,33 @@ function watchOverlay() {
       corners = corners!.map((p, i) => (i === index ? at(event) : p)) as Corners;
       return drawOverlay();
     }
+    // A finger moves the page, unless it is choosing a part.
+    if (event.pointerType === "touch" && !trimming) return;
     drag.to = at(event);
     if (Math.hypot(drag.to[0] - drag.from[0], drag.to[1] - drag.from[1]) > canvas.width / 60) {
+      drag.still = false;
       if (!svg.hasPointerCapture(event.pointerId)) svg.setPointerCapture(event.pointerId);
       drawOverlay([drag.from, drag.to]);
     }
+  });
+  svg.addEventListener("pointercancel", () => {
+    drag = null;
+    drawOverlay();
   });
   svg.addEventListener("pointerup", () => {
     const last = drag;
     drag = null;
     if (!last || "corner" in last) return;
+    // Another board of the same picture.
+    if (last.still && last.board !== null && !trimming) return void show({ corners: boards[Number(last.board)].corners });
     const [[a, b], [c, d]] = [last.from, last.to];
+    const least = (40 * canvas.width) / (canvas.clientWidth || canvas.width);
     if (trimming) {
       const [left, right] = [a, c].map((v) => Math.round(Math.min(canvas.width, Math.max(0, v)))).sort((p, q) => p - q);
       const [top, bottom] = [b, d].map((v) => Math.round(Math.min(canvas.height, Math.max(0, v)))).sort((p, q) => p - q);
-      return Math.min(right - left, bottom - top) < 60 ? drawOverlay() : void use([left, top, right - left, bottom - top]);
+      return Math.min(right - left, bottom - top) < least ? drawOverlay() : void recut([left, top, right - left, bottom - top]);
     }
-    if (Math.min(Math.abs(c - a), Math.abs(d - b)) < 60) return drawOverlay();
+    if (Math.min(Math.abs(c - a), Math.abs(d - b)) < least) return drawOverlay();
     const [x, y] = [Math.min(a, c), Math.min(b, d)];
     const [w, h] = [Math.abs(c - a), Math.abs(d - b)];
     // Look for the board inside the drawn box, or else take the box itself.
@@ -401,7 +466,8 @@ function watchOverlay() {
     void show({ corners: inside?.corners ?? [[x, y], [x + w, y], [x + w, y + h], [x, y + h]] });
   });
   new ResizeObserver(() => drawOverlay()).observe(canvas);
-  $("reread").onclick = () => corners && void show({ corners });
+  $("reread").onclick = () => void show(corners ? { corners } : pictured);
+  $("undo").onclick = restore;
   $("trim").onclick = () => trim(!trimming);
   document.addEventListener("keydown", (event) => event.key === "Escape" && trimming && trim(false));
 }
@@ -424,7 +490,13 @@ async function turn(flip: boolean) {
 }
 
 async function copy(text: string, what: string) {
-  await navigator.clipboard.writeText(text);
+  $("copied").textContent = "";
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    $("copied").textContent = `${what}をコピーできませんでした。上の SFEN を選んでコピーするか、.kifu を保存してください`;
+    return;
+  }
   const open = issues(state!).length;
   $("copied").textContent = `${what}をコピーしました${open ? `（未確認または不正な点が${open}件あります）` : ""}`;
 }
@@ -434,7 +506,10 @@ function watchControls() {
   // A click also confirms the turn that is already chosen.
   for (const input of document.querySelectorAll<HTMLInputElement>("input[name=turn]")) input.onclick = () => change(setTurn(state!, input.value as Owner), false);
   $("swapHands").onclick = () => change(swapHands(state!));
-  $("acceptBoard").onclick = () => change(acceptBoard(state!));
+  $("acceptBoard").onclick = () => {
+    change(acceptBoard(state!));
+    $("copySfen").focus({ preventScroll: true });
+  };
   $("copySfen").onclick = () => void copy(toSfen(toPosition(state!)), "SFEN");
   $("copyKif").onclick = () => void copy(toKif(toPosition(state!)), "KIF");
   $("saveKif").onclick = () => {
@@ -452,7 +527,8 @@ function watchControls() {
   document.addEventListener("paste", (event) => {
     const item = [...(event.clipboardData?.files ?? [])].find((f) => f.type.startsWith("image/"));
     if (item) void load(item);
-    else progress("貼り付けた内容に画像がありません");
+    // Numbers may be pasted into the counts.
+    else if (!(event.target instanceof HTMLInputElement)) progress("貼り付けた内容に画像がありません");
   });
   const over = (on: boolean) => document.body.classList.toggle("over", on);
   document.addEventListener("dragover", (event) => {
@@ -467,14 +543,14 @@ function watchControls() {
     const files = [...(event.dataTransfer?.files ?? [])];
     const item = files.find((f) => f.type.startsWith("image/")) ?? files[0];
     if (item) void load(item);
-    else progress("画像ファイルをドロップしてください");
+    else progress("画像を受け取れませんでした。画像をコピーしてこのページに貼り付けるか、保存したファイルをドロップしてください");
   });
 }
 
 watchOverlay();
 watchControls();
 const key = location.hash.slice(1);
-if (key === LOST) progress("画像が大きすぎて受け取れませんでした。画像を保存して、このタブにドロップしてください");
+if (key === LOST) progress("画像を受け取れませんでした。もう一度撮影するか、画像を保存して、このタブにドロップしてください");
 else if (key.startsWith(SHOT) && location.protocol === "chrome-extension:") {
   history.replaceState(null, "", location.pathname);
   const { [key]: shot } = await chrome.storage.session.get<Record<string, Shot | undefined>>(key);
