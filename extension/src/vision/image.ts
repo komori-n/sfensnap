@@ -19,6 +19,10 @@ const clamp = (v: number, low: number, high: number) => (v < low ? low : v > hig
 export function fromRgba(w: number, h: number, rgba: Uint8Array | Uint8ClampedArray): Gray {
   const out = gray(w, h);
   for (let i = 0, j = 0; i < out.d.length; i++, j += 4) {
+    if (rgba[j + 3] === 255) {
+      out.d[i] = Math.round(0.299 * rgba[j] + 0.587 * rgba[j + 1] + 0.114 * rgba[j + 2]);
+      continue;
+    }
     const a = rgba[j + 3] / 255;
     const paper = 255 * (1 - a);
     const v = 0.299 * rgba[j] + 0.587 * rgba[j + 1] + 0.114 * rgba[j + 2];
@@ -59,19 +63,39 @@ function taps(n: number, size: number, scale: number): Taps {
   return out;
 }
 
-/** Cubic enlargement, or area averaging when shrinking. */
+/** The last sizes made of each picture, which several steps ask for. */
+const resized = new WeakMap<Gray, { scale: number; image: Gray }[]>();
+
+/** Cubic enlargement, or area averaging when shrinking. The result is shared, so it must not be changed. */
 export function resize(image: Gray, scale: number): Gray {
+  const known = resized.get(image) ?? [];
+  let entry = known.find((k) => k.scale === scale);
+  if (!entry) {
+    entry = { scale, image: resample(image, scale) };
+    // The boards are sought at one size, the characters at one or two others.
+    resized.set(image, [entry, ...known].slice(0, 3));
+  }
+  return entry.image;
+}
+
+function resample(image: Gray, scale: number): Gray {
   const w = Math.max(1, Math.round(image.w * scale));
   const h = Math.max(1, Math.round(image.h * scale));
   const across = taps(image.w, w, scale);
   const down = taps(image.h, h, scale);
+  // Weights and source columns of all target columns, one after another.
+  const weights = Float64Array.from(across.flatMap((t) => t.weights));
+  const places = Int32Array.from(across.flatMap((t) => t.weights.map((_, k) => clamp(t.from + k, 0, image.w - 1))));
+  const ends = new Int32Array(w);
+  let used = 0;
+  for (let x = 0; x < w; x++) ends[x] = used += across[x].weights.length;
   const rows = new Float32Array(w * image.h);
   for (let y = 0; y < image.h; y++) {
     const base = y * image.w;
     for (let x = 0; x < w; x++) {
-      const { from, weights } = across[x];
+      const end = ends[x];
       let sum = 0;
-      for (let k = 0; k < weights.length; k++) sum += weights[k] * image.d[base + clamp(from + k, 0, image.w - 1)];
+      for (let k = ends[x - 1] | 0; k < end; k++) sum += weights[k] * image.d[base + places[k]];
       rows[y * w + x] = sum;
     }
   }
@@ -82,20 +106,26 @@ export function resize(image: Gray, scale: number): Gray {
     const { from, weights } = down[y];
     for (let k = 0; k < weights.length; k++) {
       const base = clamp(from + k, 0, image.h - 1) * w;
-      for (let x = 0; x < w; x++) line[x] += weights[k] * rows[base + x];
+      const weight = weights[k];
+      for (let x = 0; x < w; x++) line[x] += weight * rows[base + x];
     }
     for (let x = 0; x < w; x++) out.d[y * w + x] = clamp(Math.round(line[x]), 0, 255);
   }
   return out;
 }
 
-/** Marks pixels darker than their Gaussian surroundings (31 pixels wide). */
-export function darker(image: Gray, by: number): Mask {
+/** Gaussian surroundings by picture, since several depths are tried on each. */
+const surroundings = new WeakMap<Gray, Int16Array>();
+
+/** Gaussian blur, 31 pixels wide. */
+function blurred(image: Gray): Int16Array {
+  const known = surroundings.get(image);
+  if (known) return known;
   const { w, h, d } = image;
   const r = 15;
   const kernel = Array.from({ length: 2 * r + 1 }, (_, i) => Math.exp(-((i - r) ** 2) / 50));
   const sum = kernel.reduce((s, v) => s + v, 0);
-  const k = kernel.map((v) => v / sum);
+  const k = Float64Array.from(kernel, (v) => v / sum);
   const rows = new Float32Array(w * h);
   const padded = new Float32Array(w + 2 * r);
   for (let y = 0; y < h; y++) {
@@ -106,7 +136,7 @@ export function darker(image: Gray, by: number): Mask {
       rows[y * w + x] = s;
     }
   }
-  const out = gray(w, h);
+  const out = new Int16Array(w * h);
   const line = new Float32Array(w);
   for (let y = 0; y < h; y++) {
     line.fill(0);
@@ -115,8 +145,17 @@ export function darker(image: Gray, by: number): Mask {
       const v = k[r + i];
       for (let x = 0; x < w; x++) line[x] += v * rows[base + x];
     }
-    for (let x = 0; x < w; x++) out.d[y * w + x] = d[y * w + x] - Math.round(line[x]) <= -by ? 1 : 0;
+    for (let x = 0; x < w; x++) out[y * w + x] = Math.round(line[x]);
   }
+  surroundings.set(image, out);
+  return out;
+}
+
+/** Marks pixels darker than their surroundings. */
+export function darker(image: Gray, by: number): Mask {
+  const around = blurred(image);
+  const out = gray(image.w, image.h);
+  for (let i = 0; i < out.d.length; i++) out.d[i] = image.d[i] - around[i] <= -by ? 1 : 0;
   return out;
 }
 
@@ -124,19 +163,33 @@ export function darker(image: Gray, by: number): Mask {
 function slide(mask: Mask, size: number, vertical: boolean, all: boolean): Mask {
   const { w, h, d } = mask;
   const out = gray(w, h);
-  const [n, lines, step, stride] = vertical ? [h, w, w, 1] : [w, h, 1, w];
   const before = size >> 1;
   const after = size - before - 1;
-  const total = new Int32Array(n + 1);
-  for (let l = 0; l < lines; l++) {
-    const base = l * stride;
-    for (let i = 0; i < n; i++) total[i + 1] = total[i] + d[base + i * step];
-    for (let i = 0; i < n; i++) {
-      const a = Math.max(0, i - before);
-      const b = Math.min(n, i + after + 1);
-      const count = total[b] - total[a];
-      out.d[base + i * step] = (all ? count === b - a : count > 0) ? 1 : 0;
+  if (!vertical) {
+    for (let base = 0; base < d.length; base += w) {
+      let count = 0;
+      for (let i = 0; i < Math.min(after, w); i++) count += d[base + i];
+      for (let i = 0; i < w; i++) {
+        if (i + after < w) count += d[base + i + after];
+        if (i - before > 0) count -= d[base + i - before - 1];
+        out.d[base + i] = (all ? count === Math.min(w, i + after + 1) - Math.max(0, i - before) : count > 0) ? 1 : 0;
+      }
     }
+    return out;
+  }
+  // All columns at once, since a picture lies in memory row by row.
+  const counts = new Int32Array(w);
+  const add = (y: number, sign: number) => {
+    const base = y * w;
+    for (let x = 0; x < w; x++) counts[x] += sign * d[base + x];
+  };
+  for (let y = 0; y < Math.min(after, h); y++) add(y, 1);
+  for (let y = 0; y < h; y++) {
+    if (y + after < h) add(y + after, 1);
+    if (y - before > 0) add(y - before - 1, -1);
+    const least = all ? Math.min(h, y + after + 1) - Math.max(0, y - before) : 1;
+    const base = y * w;
+    for (let x = 0; x < w; x++) out.d[base + x] = counts[x] >= least ? 1 : 0;
   }
   return out;
 }
@@ -175,41 +228,54 @@ export interface Blob {
 /** Connected pixels of one value: 8-connected ink or 4-connected background. */
 export function components(mask: Mask, value: 0 | 1): Blob[] {
   const { w, h, d } = mask;
-  const seen = new Uint8Array(w * h);
-  const stack = new Int32Array(w * h);
-  const found: Blob[] = [];
-  const steps = value ? [-1, 0, 1, 0, 0, -1, 0, 1, -1, -1, 1, -1, -1, 1, 1, 1] : [-1, 0, 1, 0, 0, -1, 0, 1];
-  for (let start = 0; start < d.length; start++) {
-    if (d[start] !== value || seen[start]) continue;
-    let top = 0;
-    stack[top++] = start;
-    seen[start] = 1;
-    let [left, right, up, down, area, sx, sy] = [w, -1, h, -1, 0, 0, 0];
-    while (top) {
-      const at = stack[--top];
-      const x = at % w;
-      const y = (at - x) / w;
-      area++;
-      sx += x;
-      sy += y;
-      if (x < left) left = x;
-      if (x > right) right = x;
-      if (y < up) up = y;
-      if (y > down) down = y;
-      for (let s = 0; s < steps.length; s += 2) {
-        const nx = x + steps[s];
-        const ny = y + steps[s + 1];
-        if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
-        const next = ny * w + nx;
-        if (d[next] === value && !seen[next]) {
-          seen[next] = 1;
-          stack[top++] = next;
-        }
+  // Joins whole runs of a row instead of single pixels: their starts, ends and parents.
+  const from: number[] = [];
+  const to: number[] = [];
+  const parent: number[] = [];
+  const row: number[] = [];
+  const root = (i: number) => {
+    while (parent[i] !== i) i = parent[i] = parent[parent[i]];
+    return i;
+  };
+  const reach = value ? 1 : 0;
+  let above = 0;
+  for (let y = 0; y < h; y++) {
+    const first = from.length;
+    const base = y * w;
+    for (let x = 0; x < w; x++) {
+      if (d[base + x] !== value) continue;
+      const start = x;
+      while (x + 1 < w && d[base + x + 1] === value) x++;
+      const run = from.push(start) - 1;
+      to.push(x);
+      row.push(y);
+      parent.push(run);
+      while (above < first && to[above] + reach < start) above++;
+      for (let k = above; k < first && from[k] <= x + reach; k++) {
+        const [p, q] = [root(k), root(run)];
+        // The earliest run stands for all, which keeps the order of the first pixels.
+        if (p < q) parent[q] = p;
+        else parent[p] = q;
       }
     }
-    found.push({ x: left, y: up, w: right - left + 1, h: down - up + 1, area, cx: sx / area, cy: sy / area });
+    above = first;
   }
-  return found;
+  const found: (Blob & { right: number; down: number })[] = [];
+  const index = new Int32Array(from.length);
+  for (let i = 0; i < from.length; i++) {
+    const [a, b, y] = [from[i], to[i], row[i]];
+    const n = b - a + 1;
+    const r = root(i);
+    if (r === i) index[i] = found.push({ x: a, y, w: 0, h: 0, area: 0, cx: 0, cy: 0, right: b, down: y }) - 1;
+    const blob = found[index[r]];
+    if (a < blob.x) blob.x = a;
+    if (b > blob.right) blob.right = b;
+    blob.down = y;
+    blob.area += n;
+    blob.cx += ((a + b) * n) / 2;
+    blob.cy += y * n;
+  }
+  return found.map(({ x, y, area, cx, cy, right, down }) => ({ x, y, w: right - x + 1, h: down - y + 1, area, cx: cx / area, cy: cy / area }));
 }
 
 /** Bounding boxes of all contours, outer ones and those around holes. */
@@ -241,6 +307,9 @@ export function perspective(from: Point[], to: Point[]): number[] {
   return [...rows.map((r, i) => r[8] / r[i]), 1];
 }
 
+/** Cubic weights for every 1/32 of a pixel. */
+const CUBIC = Float64Array.from(Array.from({ length: 32 }, (_, i) => cubic(i / 32)).flat());
+
 /** Maps each target pixel back through `back` and samples the image. */
 export function warp(image: Gray, back: number[], w: number, h: number, border: number, smooth: boolean): Gray {
   const out = gray(w, h);
@@ -257,9 +326,14 @@ export function warp(image: Gray, back: number[], w: number, h: number, border: 
       const ty = sy - iy;
       let v = 0;
       if (smooth) {
-        const wx = cubic(tx);
-        const wy = cubic(ty);
-        for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) v += wx[i] * wy[j] * at(ix + i - 1, iy + j - 1);
+        const a = tx * 128;
+        const b = ty * 128;
+        const inside = ix > 0 && iy > 0 && ix + 2 < image.w && iy + 2 < image.h;
+        for (let j = 0; j < 4; j++) {
+          const base = (iy + j - 1) * image.w + ix - 1;
+          const wy = CUBIC[b + j];
+          for (let i = 0; i < 4; i++) v += CUBIC[a + i] * wy * (inside ? image.d[base + i] : at(ix + i - 1, iy + j - 1));
+        }
       } else {
         v = (1 - ty) * ((1 - tx) * at(ix, iy) + tx * at(ix + 1, iy)) + ty * ((1 - tx) * at(ix, iy + 1) + tx * at(ix + 1, iy + 1));
       }
@@ -269,33 +343,58 @@ export function warp(image: Gray, back: number[], w: number, h: number, border: 
   return out;
 }
 
-/** Median of a square window, with the edge pixels repeated outside. */
+/**
+ * Median of a square window, with the edge pixels repeated outside.
+ *
+ * Keeps a histogram per column, so that the work does not grow with the
+ * window (Perreault and Hebert, 2007). Sixteen coarse levels find the part of
+ * the fine histogram that matters, and only that part is brought up to date.
+ */
 export function medianBlur(image: Gray, size: number): Gray {
   const { w, h, d } = image;
   const r = size >> 1;
   const half = (size * size + 1) / 2;
   const out = gray(w, h);
-  const counts = new Int32Array(256);
-  for (let y = 0; y < h; y++) {
-    counts.fill(0);
-    const bases = Array.from({ length: size }, (_, j) => clamp(y + j - r, 0, h - 1) * w);
-    for (const base of bases) for (let i = -r; i <= r; i++) counts[d[base + clamp(i, 0, w - 1)]]++;
-    let level = 0;
-    let below = 0;
+  const fine = new Uint16Array(w * 256);
+  const coarse = new Uint16Array(w * 16);
+  const add = (y: number, by: number) => {
+    const base = clamp(y, 0, h - 1) * w;
     for (let x = 0; x < w; x++) {
-      if (x) {
-        const gone = clamp(x - r - 1, 0, w - 1);
-        const fresh = clamp(x + r, 0, w - 1);
-        for (const base of bases) {
-          const a = d[base + gone];
-          const b = d[base + fresh];
-          counts[a]--;
-          counts[b]++;
-          if (a < level) below--;
-          if (b < level) below++;
+      const v = d[base + x];
+      fine[x * 256 + v] += by;
+      coarse[x * 16 + (v >> 4)] += by;
+    }
+  };
+  for (let y = -r - 1; y < r; y++) add(y, 1);
+  const levels = new Int32Array(16);
+  const counts = new Int32Array(256);
+  /** Column in the middle of the window for which each part of the counts holds. */
+  const at = new Int32Array(16);
+  const column = (x: number) => (x < 0 ? 0 : x >= w ? w - 1 : x);
+  for (let y = 0; y < h; y++) {
+    add(y - r - 1, -1);
+    add(y + r, 1);
+    levels.fill(0);
+    for (let i = -r - 1; i < r; i++) for (let k = 0, c = column(i) * 16; k < 16; k++) levels[k] += coarse[c + k];
+    at.fill(-size - 1);
+    for (let x = 0; x < w; x++) {
+      const [gone, fresh] = [column(x - r - 1), column(x + r)];
+      for (let k = 0; k < 16; k++) levels[k] += coarse[fresh * 16 + k] - coarse[gone * 16 + k];
+      let below = 0;
+      let part = 0;
+      while (below + levels[part] < half) below += levels[part++];
+      const low = part * 16;
+      if (x - at[part] > r) {
+        counts.fill(0, low, low + 16);
+        for (let i = x - r; i <= x + r; i++) for (let k = low, c = column(i) * 256; k < low + 16; k++) counts[k] += fine[c + k];
+      } else {
+        for (let m = at[part] + 1; m <= x; m++) {
+          const [a, b] = [column(m - r - 1) * 256, column(m + r) * 256];
+          for (let k = low; k < low + 16; k++) counts[k] += fine[b + k] - fine[a + k];
         }
       }
-      while (below >= half) below -= counts[--level];
+      at[part] = x;
+      let level = low;
       while (below + counts[level] < half) below += counts[level++];
       out.d[y * w + x] = level;
     }
@@ -309,8 +408,21 @@ export function median(values: ArrayLike<number>): number {
 
 /** Percentile with linear interpolation. */
 export function percentile(values: ArrayLike<number>, q: number): number {
+  const at = ((values.length - 1) * q) / 100;
+  if (values instanceof Uint8Array && values.length) {
+    // Counting takes far less time than sorting a whole picture.
+    const counts = new Uint32Array(256);
+    for (let i = 0; i < values.length; i++) counts[values[i]]++;
+    const nth = (n: number) => {
+      let level = 0;
+      for (let seen = counts[0]; seen <= n; seen += counts[level]) level++;
+      return level;
+    };
+    const i = Math.floor(at);
+    const low = nth(i);
+    return i + 1 < values.length ? low + (nth(i + 1) - low) * (at - i) : low;
+  }
   const sorted = Float64Array.from(values).sort();
-  const at = ((sorted.length - 1) * q) / 100;
   const i = Math.floor(at);
   return i + 1 < sorted.length ? sorted[i] + (sorted[i + 1] - sorted[i]) * (at - i) : sorted[i];
 }

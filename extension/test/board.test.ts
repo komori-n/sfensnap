@@ -52,6 +52,43 @@ test("image operations", () => {
   assert.deepEqual(components(marks, 1), [{ x: 4, y: 4, w: 1, h: 1, area: 1, cx: 4, cy: 4 }]);
 });
 
+test("fast filters agree with plain ones", () => {
+  let seed = 7;
+  const random = (n: number) => (seed = (seed * 48271) % 2147483647) % n;
+  for (const [w, h, size] of [[23, 31, 9], [40, 12, 61], [1, 17, 3], [64, 50, 21]]) {
+    const image = gray(w, h);
+    const marks = gray(w, h);
+    for (let i = 0; i < image.d.length; i++) [image.d[i], marks.d[i]] = [random(256), random(5) < 2 ? 1 : 0];
+    const r = size >> 1;
+    const at = (x: number, y: number) => image.d[Math.min(h - 1, Math.max(0, y)) * w + Math.min(w - 1, Math.max(0, x))];
+    const blurred = medianBlur(image, size);
+    for (let i = 0; i < image.d.length; i += 7) {
+      const around: number[] = [];
+      for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) around.push(at((i % w) + x, Math.floor(i / w) + y));
+      assert.equal(blurred.d[i], around.sort((a, b) => a - b)[around.length >> 1]);
+    }
+    for (const value of [0, 1] as const) {
+      // Spreads the lowest number over each connected part.
+      const part = Array.from(marks.d, (v, i) => (v === value ? i : -1));
+      for (let changed = true; changed; ) {
+        changed = false;
+        part.forEach((p, i) => {
+          if (p < 0) return;
+          for (let y = -1; y <= 1; y++)
+            for (let x = -1; x <= 1; x++) {
+              const [nx, ny] = [(i % w) + x, Math.floor(i / w) + y];
+              if ((!value && x && y) || nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+              const near = part[ny * w + nx];
+              if (near >= 0 && near < part[i]) [part[i], changed] = [near, true];
+            }
+        });
+      }
+      const firsts = [...new Set(part.filter((p) => p >= 0))].sort((a, b) => a - b);
+      assert.deepEqual(components(marks, value).map((c) => c.area), firsts.map((f) => part.filter((p) => p === f).length));
+    }
+  }
+});
+
 test("a cut board is completed to nine files and ranks", () => {
   const image = paper(200, 200);
   // Six files and six ranks from the upper right corner, cut at the left and below.

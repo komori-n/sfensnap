@@ -16,13 +16,12 @@ export async function characters(net: Net, canvas: Gray, packed = false): Promis
   const area = w * h;
   const n = CLASSES.length;
   const p = new Float32Array(n * area);
-  for (let i = 0; i < area; i++) {
-    let top = -Infinity;
-    for (let k = 0; k < n; k++) top = Math.max(top, out[k * area + i]);
-    let sum = 0;
-    for (let k = 0; k < n; k++) sum += p[k * area + i] = Math.exp(out[k * area + i] - top);
-    for (let k = 0; k < n; k++) p[k * area + i] /= sum;
-  }
+  // Map by map, as they lie in memory.
+  const top = new Float32Array(area).fill(-Infinity);
+  const sum = new Float64Array(area);
+  for (let k = 0, at = 0; k < n; k++) for (let i = 0; i < area; i++, at++) if (out[at] > top[i]) top[i] = out[at];
+  for (let k = 0, at = 0; k < n; k++) for (let i = 0; i < area; i++, at++) sum[i] += p[at] = Math.exp(out[at] - top[i]);
+  for (let k = 0, at = 0; k < n; k++) for (let i = 0; i < area; i++, at++) p[at] /= sum[i];
   // Only the neighbourhoods of peaks need more than the background map.
   const mirror = (v: number, size: number) => (v < 0 ? -v : v >= size ? 2 * size - 2 - v : v);
   const smooth = (k: number, x: number, y: number) => {

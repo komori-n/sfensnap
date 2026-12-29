@@ -49,9 +49,13 @@ const round = (v: number) => Math.round(v);
 
 type Spot = { x: number; y: number };
 
+/** Paper behind each diagram, which is interpreted more than once. */
+const papers = new WeakMap<Gray, Gray>();
+
 /** Glyph-sized marks outside the board that no detection covers. */
 function unreadInk(canvas: Gray, chars: Char[]): Spot[] {
-  const paper = medianBlur(canvas, 61);
+  const paper = papers.get(canvas) ?? medianBlur(canvas, 61);
+  papers.set(canvas, paper);
   const ink = gray(canvas.w, canvas.h);
   const a = Math.trunc(MARGIN * CELL) - 4;
   const b = Math.trunc((MARGIN + 9) * CELL) + 5;
