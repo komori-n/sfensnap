@@ -1,0 +1,5 @@
+-r requirements.txt
+torch>=2.14
+onnx
+onnxruntime
+onnxscript

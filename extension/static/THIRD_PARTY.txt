@@ -1,0 +1,57 @@
+ONNX Runtime Web (ort/, worker.js)
+
+MIT License
+
+Copyright (c) Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------
+detector.onnx
+
+The character detector was trained only on synthetic diagrams. They were
+drawn with the following fonts and piece images, which are not included here.
+
+Fonts under the SIL Open Font License 1.1, from https://github.com/google/fonts:
+
+  BIZUDGothic, BIZUDMincho, BIZUDPGothic Bold, BIZUDPMincho,
+  DelaGothicOne, DotGothic16, HachiMaruPop, HinaMincho, IBMPlexSansJP,
+  KaiseiDecol, KaiseiHarunoUmi Bold, KaiseiOpti, KaiseiTokumin, KiwiMaru,
+  KleeOne, LiuJianMaoCao, MPLUS1Code, MPLUS1p, MPLUS1p Bold, Murecho,
+  NewTegomin, NotoSansJP, NotoSerifJP, SawarabiGothic, SawarabiMincho,
+  ShipporiAntique, ShipporiMincho, ShipporiMinchoB1 Bold, YujiBoku,
+  YujiMai, YujiSyuku, YuseiMagic, ZenAntique, ZenAntiqueSoft,
+  ZenKakuGothicAntique Bold, ZenKakuGothicNew, ZenKurenaido,
+  ZenMaruGothic, ZenOldMincho, ZenOldMincho Black
+
+Bitmap fonts: Shinonome (public domain) and M+ BITMAP FONTS (free to use, copy
+and distribute without limitation).
+
+Piece images:
+
+- "hitomoji" and "futamoji" sets by sunfish-shogi, CC0 1.0
+  https://github.com/sunfish-shogi/shogi-images
+- "kanji_red_wood", "kanji_light", "kanji_brown" and "simple_kanji" sets by
+  Ka-hu, CC BY 4.0, https://github.com/Ka-hu
+- "1Kanji_3D" set by Little-Mage and CouchTomato87, CC BY 4.0
+  https://github.com/Little-Mage, https://github.com/CouchTomato87
+
+The CC BY sets come from https://github.com/WandererXII/lishogi. They were
+resized, bent, blurred and otherwise altered to draw the training diagrams.
+https://creativecommons.org/licenses/by/4.0/

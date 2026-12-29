@@ -1,0 +1,1675 @@
+[
+ {
+  "id": "ZenOldMincho-ttf",
+  "path": "fonts/zenoldmincho.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zenoldmincho/ZenOldMincho-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "4c051a78a21c4e8e9dccf1c754776d33f356b8cc6ef95d9b64761b9bae814b84"
+ },
+ {
+  "id": "ZenOldMincho-txt",
+  "path": "fonts/zenoldmincho.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zenoldmincho/OFL.txt",
+  "usage": "OFL",
+  "sha256": "469d214f9842809659c827b7f2adaf40ec0df6efdd5fe18b7127665c32aafaec"
+ },
+ {
+  "id": "ShipporiMincho-ttf",
+  "path": "fonts/shipporimincho.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/shipporimincho/ShipporiMincho-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "769b5269f0f9bc6534b352c0e6bd856a566e03ff788f107191c2d835863570b2"
+ },
+ {
+  "id": "ShipporiMincho-txt",
+  "path": "fonts/shipporimincho.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/shipporimincho/OFL.txt",
+  "usage": "OFL",
+  "sha256": "41fba056279be5f45ff9a99e44b7b53897b42732f5806d8e666e0ab49ac6bd38"
+ },
+ {
+  "id": "BIZUDGothic-ttf",
+  "path": "fonts/bizudgothic.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bizudgothic/BIZUDGothic-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "709fcd41e3209fb765da750472f55ccdf925653e9fa7e1eb007cb65c8f749c75"
+ },
+ {
+  "id": "BIZUDGothic-txt",
+  "path": "fonts/bizudgothic.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bizudgothic/OFL.txt",
+  "usage": "OFL",
+  "sha256": "e753d7155d53c747d037a445e584c8ecfca6dd79846db610417e282a736b28bc"
+ },
+ {
+  "id": "BIZUDMincho-ttf",
+  "path": "fonts/bizudmincho.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bizudmincho/BIZUDMincho-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "468ee6d9b149ca144809e03841bf18740ecf014e055a00da6ecaf1aaf4165af2"
+ },
+ {
+  "id": "BIZUDMincho-txt",
+  "path": "fonts/bizudmincho.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bizudmincho/OFL.txt",
+  "usage": "OFL",
+  "sha256": "ef0ed524b3bd012f37015e986809eed6f67905456ebfc1ebd7fcc2765282ee01"
+ },
+ {
+  "id": "ZenMaruGothic-ttf",
+  "path": "fonts/zenmarugothic.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zenmarugothic/ZenMaruGothic-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "a0c0b53543e0993ae2225e629c833f3d51495ad31720694ff112ce4ce11111ef"
+ },
+ {
+  "id": "ZenMaruGothic-txt",
+  "path": "fonts/zenmarugothic.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zenmarugothic/OFL.txt",
+  "usage": "OFL",
+  "sha256": "2a20cf7ce1909d8ee1e949095d340f7d7656705f7c810a2d6faf56800ad0cb3d"
+ },
+ {
+  "id": "YujiSyuku-ttf",
+  "path": "fonts/yujisyuku.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/yujisyuku/YujiSyuku-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "82728ebafc8c97391e2dab633414a806f344b8e4e2227d307179f07b548fca61"
+ },
+ {
+  "id": "YujiSyuku-txt",
+  "path": "fonts/yujisyuku.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/yujisyuku/OFL.txt",
+  "usage": "OFL",
+  "sha256": "ef7c85c72ae94381c8bc4832ae4e6fbabdeafa2bb8a31313cd75dce95a690256"
+ },
+ {
+  "id": "KaiseiTokumin-ttf",
+  "path": "fonts/kaiseitokumin.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/kaiseitokumin/KaiseiTokumin-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "3fbdbec539369aed11bb1fa0cdda1d19ea246e795107357383dfa561848a427d"
+ },
+ {
+  "id": "KaiseiTokumin-txt",
+  "path": "fonts/kaiseitokumin.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/kaiseitokumin/OFL.txt",
+  "usage": "OFL",
+  "sha256": "6c5445d4febbf6d84025b874a85c51e7e4bfa7495279eccdb4c317a6de857b46"
+ },
+ {
+  "id": "bizudpmincho-ttf",
+  "path": "fonts/bizudpmincho.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bizudpmincho/BIZUDPMincho-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "dbcea04578ac1e9d3484525e870ce491bd04361768f4d2ba4b827d96e20f891d"
+ },
+ {
+  "id": "bizudpmincho-txt",
+  "path": "fonts/bizudpmincho.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bizudpmincho/OFL.txt",
+  "usage": "OFL",
+  "sha256": "ef0ed524b3bd012f37015e986809eed6f67905456ebfc1ebd7fcc2765282ee01"
+ },
+ {
+  "id": "dotgothic16-ttf",
+  "path": "fonts/dotgothic16.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/dotgothic16/DotGothic16-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "3ad9af88726d42b40f7f365f0dcac785af73cf20ea6f1d5b44e57cc21150b8f1"
+ },
+ {
+  "id": "dotgothic16-txt",
+  "path": "fonts/dotgothic16.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/dotgothic16/OFL.txt",
+  "usage": "OFL",
+  "sha256": "b6630c61ea078cacd7fabe37d14ffe557a0b45b06683374a9aa9e24262993e33"
+ },
+ {
+  "id": "hinamincho-ttf",
+  "path": "fonts/hinamincho.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/hinamincho/HinaMincho-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "8395fafa0c2721b4b5c274031e1336fea0f703d908b175ee21f8ba2f1ad566a0"
+ },
+ {
+  "id": "hinamincho-txt",
+  "path": "fonts/hinamincho.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/hinamincho/OFL.txt",
+  "usage": "OFL",
+  "sha256": "3e9b0ddf2dd1ed6ada1bc29977601095102505d11dae646df1f6b1d59572f4ba"
+ },
+ {
+  "id": "ibmplexsansjp-ttf",
+  "path": "fonts/ibmplexsansjp.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsansjp/IBMPlexSansJP-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "372f8bba95f386856ae435dc0e69f08db1cac29bed513d99171a0ae2d307ba2a"
+ },
+ {
+  "id": "ibmplexsansjp-txt",
+  "path": "fonts/ibmplexsansjp.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsansjp/OFL.txt",
+  "usage": "OFL",
+  "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+ },
+ {
+  "id": "kaiseiopti-ttf",
+  "path": "fonts/kaiseiopti.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/kaiseiopti/KaiseiOpti-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "990cfb1fb00f311c8975c2c5f4778b2fe5462fd5eabf0884828a323dad3f18c0"
+ },
+ {
+  "id": "kaiseiopti-txt",
+  "path": "fonts/kaiseiopti.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/kaiseiopti/OFL.txt",
+  "usage": "OFL",
+  "sha256": "6c5445d4febbf6d84025b874a85c51e7e4bfa7495279eccdb4c317a6de857b46"
+ },
+ {
+  "id": "kiwimaru-ttf",
+  "path": "fonts/kiwimaru.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/kiwimaru/KiwiMaru-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "b0c3103b2639f690c1fcb44e060058383174bfd2eb72e6635bc9869b374dee87"
+ },
+ {
+  "id": "kiwimaru-txt",
+  "path": "fonts/kiwimaru.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/kiwimaru/OFL.txt",
+  "usage": "OFL",
+  "sha256": "07ceae7a6e3294cbbd0fdf6e35226550566a1cce9fd226d0f8a57f3d34c664fe"
+ },
+ {
+  "id": "kleeone-ttf",
+  "path": "fonts/kleeone.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/kleeone/KleeOne-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "bf4063f030cc2ae6adf0a11424a1888e5c0eb4438f1f6d02f52294af868e9b3a"
+ },
+ {
+  "id": "kleeone-txt",
+  "path": "fonts/kleeone.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/kleeone/OFL.txt",
+  "usage": "OFL",
+  "sha256": "e376b0df8e8a2345a9533db6f0a5333a1107975569ad9d1973a7ee557161ca38"
+ },
+ {
+  "id": "mplus1p-ttf",
+  "path": "fonts/mplus1p.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/mplus1p/MPLUS1p-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "2f294ad496432b1608f070d310e3aa2adcf1de4af429f4901df97ec4bd361ed1"
+ },
+ {
+  "id": "mplus1p-txt",
+  "path": "fonts/mplus1p.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/mplus1p/OFL.txt",
+  "usage": "OFL",
+  "sha256": "da15da6b1496d4de18f97e2ad1b722ef8a1c121149c2c93b2cf7eac6ac27b35c"
+ },
+ {
+  "id": "mplus1pbold-ttf",
+  "path": "fonts/mplus1pbold.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/mplus1p/MPLUS1p-Bold.ttf",
+  "usage": "OFL",
+  "sha256": "76eb077b0a31ca33ca40238e47da5a17e2786741607cec09678d7d2e5ab1afc1"
+ },
+ {
+  "id": "mplus1pbold-txt",
+  "path": "fonts/mplus1pbold.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/mplus1p/OFL.txt",
+  "usage": "OFL",
+  "sha256": "da15da6b1496d4de18f97e2ad1b722ef8a1c121149c2c93b2cf7eac6ac27b35c"
+ },
+ {
+  "id": "newtegomin-ttf",
+  "path": "fonts/newtegomin.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/newtegomin/NewTegomin-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "bcae8775f0f9b88e12e40434918c56817e96e3a291e2a6595a34fb38fe3e58fb"
+ },
+ {
+  "id": "newtegomin-txt",
+  "path": "fonts/newtegomin.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/newtegomin/OFL.txt",
+  "usage": "OFL",
+  "sha256": "448df04b698cb1101857b61c7d1b4187beb59d3a0fb5edbd834d308758cda95e"
+ },
+ {
+  "id": "notosansjp-ttf",
+  "path": "fonts/notosansjp.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf",
+  "usage": "OFL",
+  "sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f"
+ },
+ {
+  "id": "notosansjp-txt",
+  "path": "fonts/notosansjp.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/OFL.txt",
+  "usage": "OFL",
+  "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+ },
+ {
+  "id": "notoserifjp-ttf",
+  "path": "fonts/notoserifjp.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifjp/NotoSerifJP%5Bwght%5D.ttf",
+  "usage": "OFL",
+  "sha256": "2fd527ba12b6a44ec30d796d633360da0aeba6c5d4af1304ce12bb4dc15a7dfc"
+ },
+ {
+  "id": "notoserifjp-txt",
+  "path": "fonts/notoserifjp.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifjp/OFL.txt",
+  "usage": "OFL",
+  "sha256": "5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6"
+ },
+ {
+  "id": "sawarabigothic-ttf",
+  "path": "fonts/sawarabigothic.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/sawarabigothic/SawarabiGothic-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "04f2f9111bb69cb8d3706c27b44879c2c0fac593a11edf5cfe8cec1efc92c789"
+ },
+ {
+  "id": "sawarabigothic-txt",
+  "path": "fonts/sawarabigothic.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/sawarabigothic/OFL.txt",
+  "usage": "OFL",
+  "sha256": "5f247fad3e8a86b6c0779dff09277047c1ce2b0b7580a1093347a8af755352ba"
+ },
+ {
+  "id": "sawarabimincho-ttf",
+  "path": "fonts/sawarabimincho.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/sawarabimincho/SawarabiMincho-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "1f27e6b0c2543a311c31d2ba3e895e50028069bd24b5e0d20a5b6e0a0b03e9c4"
+ },
+ {
+  "id": "sawarabimincho-txt",
+  "path": "fonts/sawarabimincho.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/sawarabimincho/OFL.txt",
+  "usage": "OFL",
+  "sha256": "23a49d3198c9ffd233f73208c5e39c4ed893783cece36b954c0a65ee9aa7ef29"
+ },
+ {
+  "id": "shipporiantique-ttf",
+  "path": "fonts/shipporiantique.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/shipporiantique/ShipporiAntique-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "b88fd5138c77c1359406051786d45c88ab34e2040c6dfa385f00a4e17edaab52"
+ },
+ {
+  "id": "shipporiantique-txt",
+  "path": "fonts/shipporiantique.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/shipporiantique/OFL.txt",
+  "usage": "OFL",
+  "sha256": "9ad629515fb62dfc2a831187b260bb53b4fcae1494dd4cb94c2b30da2466da51"
+ },
+ {
+  "id": "zenantique-ttf",
+  "path": "fonts/zenantique.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zenantique/ZenAntique-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "8c5cf7a136837ee705d06bbc133ea18ac06b7dd284f38aace91f5de36725c315"
+ },
+ {
+  "id": "zenantique-txt",
+  "path": "fonts/zenantique.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zenantique/OFL.txt",
+  "usage": "OFL",
+  "sha256": "c76594cc8f4af2ea35d1e05278b1911b22cc6227bc3b0ad404f68be03fe3f107"
+ },
+ {
+  "id": "zenkakugothicnew-ttf",
+  "path": "fonts/zenkakugothicnew.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zenkakugothicnew/ZenKakuGothicNew-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "b840cd07a67d89cacca44249ae49aa99ee7640eb5ce623be8d8983d6aabac801"
+ },
+ {
+  "id": "zenkakugothicnew-txt",
+  "path": "fonts/zenkakugothicnew.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zenkakugothicnew/OFL.txt",
+  "usage": "OFL",
+  "sha256": "0fac78a235c98d640cb06332eb5362c211d86fa03c011df438c35005d22ad2c7"
+ },
+ {
+  "id": "yujiboku-ttf",
+  "path": "fonts/yujiboku.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/yujiboku/YujiBoku-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "94fda16384f3bdac24376a000c57e99abfa314961bd89ef27badfb7410322003"
+ },
+ {
+  "id": "yujiboku-txt",
+  "path": "fonts/yujiboku.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/yujiboku/OFL.txt",
+  "usage": "OFL",
+  "sha256": "ef7c85c72ae94381c8bc4832ae4e6fbabdeafa2bb8a31313cd75dce95a690256"
+ },
+ {
+  "id": "yujimai-ttf",
+  "path": "fonts/yujimai.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/yujimai/YujiMai-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "05d83b65204a5de6fc34c222057fc082f8c6e2e44c05a0d28f4189b3e54c54c2"
+ },
+ {
+  "id": "yujimai-txt",
+  "path": "fonts/yujimai.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/yujimai/OFL.txt",
+  "usage": "OFL",
+  "sha256": "ef7c85c72ae94381c8bc4832ae4e6fbabdeafa2bb8a31313cd75dce95a690256"
+ },
+ {
+  "id": "zenkurenaido-ttf",
+  "path": "fonts/zenkurenaido.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zenkurenaido/ZenKurenaido-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "58b8d930d9fc10c8a5810c085bae378dacb98d0779073ee6d53d919f19ee6a4f"
+ },
+ {
+  "id": "zenkurenaido-txt",
+  "path": "fonts/zenkurenaido.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zenkurenaido/OFL.txt",
+  "usage": "OFL",
+  "sha256": "fdfcb596ac910b447e482f42d4d1e5df3cfcb71c681a9f10e7f2d0126b274111"
+ },
+ {
+  "id": "murecho-ttf",
+  "path": "fonts/murecho.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/murecho/Murecho%5Bwght%5D.ttf",
+  "usage": "OFL",
+  "sha256": "3a273c2f11e0164f829bc15c0689e587fe34d1493ff167d5afff8fe71a29e667"
+ },
+ {
+  "id": "murecho-txt",
+  "path": "fonts/murecho.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/murecho/OFL.txt",
+  "usage": "OFL",
+  "sha256": "7d9f69e9be971aaa0caf64555545b3d34d23204d53ee88085790866ee21c75f9"
+ },
+ {
+  "id": "kaiseidecol-ttf",
+  "path": "fonts/kaiseidecol.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/kaiseidecol/KaiseiDecol-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "fb9202b97944fa00b5f145ad4701def5c306bcd0d26407917baef9e01b042056"
+ },
+ {
+  "id": "kaiseidecol-txt",
+  "path": "fonts/kaiseidecol.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/kaiseidecol/OFL.txt",
+  "usage": "OFL",
+  "sha256": "6c5445d4febbf6d84025b874a85c51e7e4bfa7495279eccdb4c317a6de857b46"
+ },
+ {
+  "id": "kaiseiharunoumibold-ttf",
+  "path": "fonts/kaiseiharunoumibold.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/kaiseiharunoumi/KaiseiHarunoUmi-Bold.ttf",
+  "usage": "OFL",
+  "sha256": "a10baa36d587245219269e8400da5c1540463c80236b952d6b6cd0485a337f4a"
+ },
+ {
+  "id": "kaiseiharunoumibold-txt",
+  "path": "fonts/kaiseiharunoumibold.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/kaiseiharunoumi/OFL.txt",
+  "usage": "OFL",
+  "sha256": "6c5445d4febbf6d84025b874a85c51e7e4bfa7495279eccdb4c317a6de857b46"
+ },
+ {
+  "id": "zenantiquesoft-ttf",
+  "path": "fonts/zenantiquesoft.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zenantiquesoft/ZenAntiqueSoft-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "ab566917267087f4ee3ee9662ce09ff13070e42c704e1e84b6de4c75457da1a5"
+ },
+ {
+  "id": "zenantiquesoft-txt",
+  "path": "fonts/zenantiquesoft.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zenantiquesoft/OFL.txt",
+  "usage": "OFL",
+  "sha256": "c76594cc8f4af2ea35d1e05278b1911b22cc6227bc3b0ad404f68be03fe3f107"
+ },
+ {
+  "id": "delagothicone-ttf",
+  "path": "fonts/delagothicone.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/delagothicone/DelaGothicOne-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "4ff87a0965f1b0505e5a2c58424bc6ad3cff27e56a82f21c2fc9d6b0e3857ee2"
+ },
+ {
+  "id": "delagothicone-txt",
+  "path": "fonts/delagothicone.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/delagothicone/OFL.txt",
+  "usage": "OFL",
+  "sha256": "c0014792d4f4abc0508c295b277f2b17ae44465c8dc88d12af9cea48279b5fda"
+ },
+ {
+  "id": "mplus1code-ttf",
+  "path": "fonts/mplus1code.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/mplus1code/MPLUS1Code%5Bwght%5D.ttf",
+  "usage": "OFL",
+  "sha256": "ff68678c5bd7e9d9d6ab6d57e4355aabe30f6b8f8bff9bd59baf6a7807dcfd36"
+ },
+ {
+  "id": "mplus1code-txt",
+  "path": "fonts/mplus1code.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/mplus1code/OFL.txt",
+  "usage": "OFL",
+  "sha256": "04971e3fcee60b247395150d93b3616f6a0b092572332c96187b472976553abc"
+ },
+ {
+  "id": "shipporiminchob1bold-ttf",
+  "path": "fonts/shipporiminchob1bold.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/shipporiminchob1/ShipporiMinchoB1-Bold.ttf",
+  "usage": "OFL",
+  "sha256": "d20f3981afb8bceda5fdf8f0fb29ba51eb21518644612ccd8a183e5bd433e25a"
+ },
+ {
+  "id": "shipporiminchob1bold-txt",
+  "path": "fonts/shipporiminchob1bold.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/shipporiminchob1/OFL.txt",
+  "usage": "OFL",
+  "sha256": "41fba056279be5f45ff9a99e44b7b53897b42732f5806d8e666e0ab49ac6bd38"
+ },
+ {
+  "id": "bizudpgothicbold-ttf",
+  "path": "fonts/bizudpgothicbold.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bizudpgothic/BIZUDPGothic-Bold.ttf",
+  "usage": "OFL",
+  "sha256": "30eba52fc837e8b62c97d4b82e6706583149fb7294e3712dd71a655eaea80a90"
+ },
+ {
+  "id": "bizudpgothicbold-txt",
+  "path": "fonts/bizudpgothicbold.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bizudpgothic/OFL.txt",
+  "usage": "OFL",
+  "sha256": "e753d7155d53c747d037a445e584c8ecfca6dd79846db610417e282a736b28bc"
+ },
+ {
+  "id": "zenoldminchoblack-ttf",
+  "path": "fonts/zenoldminchoblack.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zenoldmincho/ZenOldMincho-Black.ttf",
+  "usage": "OFL",
+  "sha256": "84a80d8bca79d7d9478935045b216ed003ad40fdea5fd9116d524eb26e872cdc"
+ },
+ {
+  "id": "zenoldminchoblack-txt",
+  "path": "fonts/zenoldminchoblack.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zenoldmincho/OFL.txt",
+  "usage": "OFL",
+  "sha256": "469d214f9842809659c827b7f2adaf40ec0df6efdd5fe18b7127665c32aafaec"
+ },
+ {
+  "id": "hachimarupop-ttf",
+  "path": "fonts/hachimarupop.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/hachimarupop/HachiMaruPop-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "78408910c8f1a2f174a279cbc1484b48b71780039eba3fe1be2bfcc5d4df3f98"
+ },
+ {
+  "id": "hachimarupop-txt",
+  "path": "fonts/hachimarupop.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/hachimarupop/OFL.txt",
+  "usage": "OFL",
+  "sha256": "8d3c434650e84f42ddb33e9b5929089ea51c39b231b798dacb33087d5f05d9f1"
+ },
+ {
+  "id": "yuseimagic-ttf",
+  "path": "fonts/yuseimagic.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/yuseimagic/YuseiMagic-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "82098615f39ed9da6a8ccc674b9006e49c70dd5b775a7a1697f6bedd22ce25a2"
+ },
+ {
+  "id": "yuseimagic-txt",
+  "path": "fonts/yuseimagic.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/yuseimagic/OFL.txt",
+  "usage": "OFL",
+  "sha256": "c74e8c47951ddd9c902f07097761cfa0457993e28d8e1e946e273c0250be77c9"
+ },
+ {
+  "id": "zenkakugothicantiquebold-ttf",
+  "path": "fonts/zenkakugothicantiquebold.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zenkakugothicantique/ZenKakuGothicAntique-Bold.ttf",
+  "usage": "OFL",
+  "sha256": "c0c631a6a4e51d4c29c8c84c40fca30b820e966d9a521c039029a19b4e438c29"
+ },
+ {
+  "id": "zenkakugothicantiquebold-txt",
+  "path": "fonts/zenkakugothicantiquebold.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zenkakugothicantique/OFL.txt",
+  "usage": "OFL",
+  "sha256": "0fac78a235c98d640cb06332eb5362c211d86fa03c011df438c35005d22ad2c7"
+ },
+ {
+  "id": "shinonome",
+  "path": "fonts/bitmap/shinonome.tar.gz",
+  "url": "https://deb.debian.org/debian/pool/main/x/xfonts-shinonome/xfonts-shinonome_0.9.11.orig.tar.gz",
+  "usage": "public-domain",
+  "sha256": "b5527bbd77a4d8df66c938015c3c85f75da488cfd4d3d9366f6563b090b32895"
+ },
+ {
+  "id": "mplus-bitmap",
+  "path": "fonts/bitmap/mplus.tar.xz",
+  "url": "https://deb.debian.org/debian/pool/main/x/xfonts-mplus/xfonts-mplus_2.2.4.orig.tar.xz",
+  "usage": "M+",
+  "sha256": "4c973ef85e3e17cb3894a6193b85256ca75aab94d01919175d308a76fa420b94"
+ },
+ {
+  "id": "piece-hitomoji.zip",
+  "path": "pieces/hitomoji.zip",
+  "url": "https://raw.githubusercontent.com/sunfish-shogi/shogi-images/3a944a69ba0d1976ce21087d56e4b0eeec46524b/docs/hitomoji.zip",
+  "usage": "CC0",
+  "sha256": "9b87113fedb01b913db39dd4cb7d294a39c36637fc8ad267dc8a2dd3bf1728e2"
+ },
+ {
+  "id": "piece-hitomoji_dark.zip",
+  "path": "pieces/hitomoji_dark.zip",
+  "url": "https://raw.githubusercontent.com/sunfish-shogi/shogi-images/3a944a69ba0d1976ce21087d56e4b0eeec46524b/docs/hitomoji_dark.zip",
+  "usage": "CC0",
+  "sha256": "dba5610aaa5250a220aae131f4464656baa18d97ad8bc201441ac9586172041a"
+ },
+ {
+  "id": "piece-hitomoji_gothic.zip",
+  "path": "pieces/hitomoji_gothic.zip",
+  "url": "https://raw.githubusercontent.com/sunfish-shogi/shogi-images/3a944a69ba0d1976ce21087d56e4b0eeec46524b/docs/hitomoji_gothic.zip",
+  "usage": "CC0",
+  "sha256": "18c974a3791fc11d1b6511a042519fe029779a71aace84e5db5715ca4ca46631"
+ },
+ {
+  "id": "piece-hitomoji_gothic_dark.zip",
+  "path": "pieces/hitomoji_gothic_dark.zip",
+  "url": "https://raw.githubusercontent.com/sunfish-shogi/shogi-images/3a944a69ba0d1976ce21087d56e4b0eeec46524b/docs/hitomoji_gothic_dark.zip",
+  "usage": "CC0",
+  "sha256": "1907839fb4888f541de16b9b209db046fd6c025bf77ec40570c1ab116476b6b0"
+ },
+ {
+  "id": "piece-hitomoji_wood.zip",
+  "path": "pieces/hitomoji_wood.zip",
+  "url": "https://raw.githubusercontent.com/sunfish-shogi/shogi-images/3a944a69ba0d1976ce21087d56e4b0eeec46524b/docs/hitomoji_wood.zip",
+  "usage": "CC0",
+  "sha256": "1cea4fc60caf59032368ed430ed7e0ce80f0d469056942defd29910b9e0aef2a"
+ },
+ {
+  "id": "piece-futamoji.zip",
+  "path": "pieces/futamoji.zip",
+  "url": "https://raw.githubusercontent.com/sunfish-shogi/shogi-images/3a944a69ba0d1976ce21087d56e4b0eeec46524b/docs/futamoji.zip",
+  "usage": "CC0",
+  "sha256": "c2bfa0c41e42af5e92e5478716c8334bb17b3d8a940ba6a4b4bc01281c026510"
+ },
+ {
+  "id": "piece-lishogi-COPYING.md",
+  "path": "pieces/lishogi-COPYING.md",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/COPYING.md",
+  "usage": "licence",
+  "sha256": "8000feeef53ec838f2af113f6a5784a9f7d54ee398094e038a5dee7d855f90b1"
+ },
+ {
+  "id": "piece-simple_kanji/0FU.svg",
+  "path": "pieces/simple_kanji/0FU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/0FU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "c182c334d31cac3e2ee67292dc4d37f750593ffd0b3645aa1309463279f21e0e"
+ },
+ {
+  "id": "piece-simple_kanji/0KY.svg",
+  "path": "pieces/simple_kanji/0KY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/0KY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "61404ea01676f5125a40077bd946079f3d575aeb6364804faac58cc7dddba285"
+ },
+ {
+  "id": "piece-simple_kanji/0KE.svg",
+  "path": "pieces/simple_kanji/0KE.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/0KE.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "2dce36724cbc399a9561cbbc6bc884586f44b2f6febe75deeb7e4272e2426c0c"
+ },
+ {
+  "id": "piece-simple_kanji/0GI.svg",
+  "path": "pieces/simple_kanji/0GI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/0GI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "d92e664e505169d527716d8281402772147da5a6c17638925b0b688187a86c23"
+ },
+ {
+  "id": "piece-simple_kanji/0KI.svg",
+  "path": "pieces/simple_kanji/0KI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/0KI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "37b6680932233ca0c5b3389e0484035668fcbb6dca6d972c05d95fa8d191d83c"
+ },
+ {
+  "id": "piece-simple_kanji/0KA.svg",
+  "path": "pieces/simple_kanji/0KA.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/0KA.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "f8d0482a12628956d802caf3931a9acf2e7a56e9331227af203b994331af931d"
+ },
+ {
+  "id": "piece-simple_kanji/0HI.svg",
+  "path": "pieces/simple_kanji/0HI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/0HI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "5c0e00e359661e8fe375f3bcec25c5fc8604a2969e7c2df37a69abde0dce30f9"
+ },
+ {
+  "id": "piece-simple_kanji/0OU.svg",
+  "path": "pieces/simple_kanji/0OU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/0OU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "c48bc9e7c26094955ae5341c9efd6f82ff21053a188e43a27610790f1152f3e7"
+ },
+ {
+  "id": "piece-simple_kanji/0GY.svg",
+  "path": "pieces/simple_kanji/0GY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/0GY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "c83497483a383c05f277d6418a90c0451d7a8fecb82fa55bfa7fcce13e5ab479"
+ },
+ {
+  "id": "piece-simple_kanji/0TO.svg",
+  "path": "pieces/simple_kanji/0TO.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/0TO.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "f82a959bf7a82ff9bb2e2c2fdec5502495f281bca0a48c5c83a39ea471dc8a80"
+ },
+ {
+  "id": "piece-simple_kanji/0NY.svg",
+  "path": "pieces/simple_kanji/0NY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/0NY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "014552b8e2e07b14826f35a7fc6de722acaed84194bd037d8c8a91355ba5b9e0"
+ },
+ {
+  "id": "piece-simple_kanji/0NK.svg",
+  "path": "pieces/simple_kanji/0NK.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/0NK.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "b8a47d4d14414c31156d809326906551d695dae2ac33da716fa2518823064450"
+ },
+ {
+  "id": "piece-simple_kanji/0NG.svg",
+  "path": "pieces/simple_kanji/0NG.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/0NG.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "ebbacd532d7e84263b157979bceb4dcacf1529288a7bd325d6445996ed9c6dba"
+ },
+ {
+  "id": "piece-simple_kanji/0UM.svg",
+  "path": "pieces/simple_kanji/0UM.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/0UM.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "8c73ef0f5917a7451b6ae8eb6bf2c4c4a082337b21e067c5036a73815dc8103b"
+ },
+ {
+  "id": "piece-simple_kanji/0RY.svg",
+  "path": "pieces/simple_kanji/0RY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/0RY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "441b01fe10b3bc5454839067845fab43503ec60eedc0a39310e3a350fbbcb064"
+ },
+ {
+  "id": "piece-simple_kanji/1FU.svg",
+  "path": "pieces/simple_kanji/1FU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/1FU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "96ab7601936d7f490502d742decaafaceddaa53aea3dd47c018790c2a6986a25"
+ },
+ {
+  "id": "piece-simple_kanji/1KY.svg",
+  "path": "pieces/simple_kanji/1KY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/1KY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "c87c94ad71e7fbf630f86e1d2ca6bb306f173b091128148ac6bed2cd7969b837"
+ },
+ {
+  "id": "piece-simple_kanji/1KE.svg",
+  "path": "pieces/simple_kanji/1KE.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/1KE.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "277a7e382d872b8f5718ef35f500bb7fac6abc0ea83f35012c2b81dec568127a"
+ },
+ {
+  "id": "piece-simple_kanji/1GI.svg",
+  "path": "pieces/simple_kanji/1GI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/1GI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "3f3c8a98ee07270fc7004fe73f026efe727a7f70ec24ffebfbfabc0e3cfebf8d"
+ },
+ {
+  "id": "piece-simple_kanji/1KI.svg",
+  "path": "pieces/simple_kanji/1KI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/1KI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "aeb481e294fe2250faa00c741b602237d5d7cdccfc22a74da67214a2a826a77c"
+ },
+ {
+  "id": "piece-simple_kanji/1KA.svg",
+  "path": "pieces/simple_kanji/1KA.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/1KA.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "3c2fc362f46a5ecc5a420afb44c46ad8d7f487d6a07bdb748dbd13ab5d8c107a"
+ },
+ {
+  "id": "piece-simple_kanji/1HI.svg",
+  "path": "pieces/simple_kanji/1HI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/1HI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "36e34890f3652af2deccf6ebcfc677fc1831a209876bb194b3d2ba9103306066"
+ },
+ {
+  "id": "piece-simple_kanji/1OU.svg",
+  "path": "pieces/simple_kanji/1OU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/1OU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "e2e0a0a4ae3ecdd3ff48be0a6dfbfc448ae99e0069153aad902ffe66fd224a12"
+ },
+ {
+  "id": "piece-simple_kanji/1GY.svg",
+  "path": "pieces/simple_kanji/1GY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/1GY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "969d1a99798150141545b0bd2f4212ab479d3f834aa33633b9c0e1dbc86394b8"
+ },
+ {
+  "id": "piece-simple_kanji/1TO.svg",
+  "path": "pieces/simple_kanji/1TO.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/1TO.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "d41c915bad3bf9e96d8d6144c10dc947186eee6ce0ed105da1d60e6390187bf2"
+ },
+ {
+  "id": "piece-simple_kanji/1NY.svg",
+  "path": "pieces/simple_kanji/1NY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/1NY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "992e2886b697ad090d82ea46300a0cac7479d925be1a62585cf214788492e162"
+ },
+ {
+  "id": "piece-simple_kanji/1NK.svg",
+  "path": "pieces/simple_kanji/1NK.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/1NK.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "a7e0ed295fbce8f888e15785d3ff1705bb21631168ad017af6d917a248342132"
+ },
+ {
+  "id": "piece-simple_kanji/1NG.svg",
+  "path": "pieces/simple_kanji/1NG.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/1NG.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "0c461b0d075670f65b7444f2443abf3e50416daedb4fc7f67c6b0ab47b60d415"
+ },
+ {
+  "id": "piece-simple_kanji/1UM.svg",
+  "path": "pieces/simple_kanji/1UM.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/1UM.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "2ea4fc943ef4b9a3651202b69f02eb085624c2dd15e4f1a780f5504724c23c18"
+ },
+ {
+  "id": "piece-simple_kanji/1RY.svg",
+  "path": "pieces/simple_kanji/1RY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/simple_kanji/1RY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "d7973d4edb1b5b4a248bfb6cfad78f7751882741ac769eac944749da01d9b9e2"
+ },
+ {
+  "id": "piece-kanji_red_wood/0FU.svg",
+  "path": "pieces/kanji_red_wood/0FU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/0FU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "e7a95a933c69272f45bb3e90e7ea391159264c07a4240b06af09c13d9dd27b31"
+ },
+ {
+  "id": "piece-kanji_red_wood/0KY.svg",
+  "path": "pieces/kanji_red_wood/0KY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/0KY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "303474775b9cb54c3090272ca778b9fd9656ccadbe47bfae744c0d587b3de2f8"
+ },
+ {
+  "id": "piece-kanji_red_wood/0KE.svg",
+  "path": "pieces/kanji_red_wood/0KE.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/0KE.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "6d88c0f9f21ce5429a4cfa23fe2680328b001df2e103955236941c91cef7b24f"
+ },
+ {
+  "id": "piece-kanji_red_wood/0GI.svg",
+  "path": "pieces/kanji_red_wood/0GI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/0GI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "85787bfc2d282bb8e089d35ba16f0635c2ae81893e4f83a383f558669b3a9e64"
+ },
+ {
+  "id": "piece-kanji_red_wood/0KI.svg",
+  "path": "pieces/kanji_red_wood/0KI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/0KI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "93f6824c4942e8ba1a725a5cd8516b0bbf2a8c1322774972c6354ed0618604d0"
+ },
+ {
+  "id": "piece-kanji_red_wood/0KA.svg",
+  "path": "pieces/kanji_red_wood/0KA.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/0KA.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "d232c83d81258cedbdb4a2233242c4b8c364551edac8274822b5a8ad76971ff3"
+ },
+ {
+  "id": "piece-kanji_red_wood/0HI.svg",
+  "path": "pieces/kanji_red_wood/0HI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/0HI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "640702d067204d42f09ed47e17cbb4178b0f82a08c79d95b6f46a752aa8322fb"
+ },
+ {
+  "id": "piece-kanji_red_wood/0OU.svg",
+  "path": "pieces/kanji_red_wood/0OU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/0OU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "beb2b19868e2ef143ec714cd732d6bcc4cd2474c2a1d99091bd26d7a28b724e2"
+ },
+ {
+  "id": "piece-kanji_red_wood/0GY.svg",
+  "path": "pieces/kanji_red_wood/0GY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/0GY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "f1cd122813c9de88325c265a3c1bcb61f88ca71093c36995f49a3affb084a7dd"
+ },
+ {
+  "id": "piece-kanji_red_wood/0TO.svg",
+  "path": "pieces/kanji_red_wood/0TO.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/0TO.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "10336e0ff9d37d8d697dbcc1599d7dec437167d91ac868e2fad46d24bd558e57"
+ },
+ {
+  "id": "piece-kanji_red_wood/0NY.svg",
+  "path": "pieces/kanji_red_wood/0NY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/0NY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "49388e263b978338a7261f4516c9bae5e952395a217f4fd860ba9f321a9f2c0d"
+ },
+ {
+  "id": "piece-kanji_red_wood/0NK.svg",
+  "path": "pieces/kanji_red_wood/0NK.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/0NK.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "4790cfa5cfe22db337c82f6195ab9c927b73c0d3751f7bc7d91d51a6c9986291"
+ },
+ {
+  "id": "piece-kanji_red_wood/0NG.svg",
+  "path": "pieces/kanji_red_wood/0NG.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/0NG.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "57e182784179bf3b8bba5ca5b581bf7d8948deb685e590c08b5d654bf16cf1d7"
+ },
+ {
+  "id": "piece-kanji_red_wood/0UM.svg",
+  "path": "pieces/kanji_red_wood/0UM.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/0UM.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "4afbd1527afc33178cd3435f513cf510029d706aa000a7db21d54a28a2d5dbcf"
+ },
+ {
+  "id": "piece-kanji_red_wood/0RY.svg",
+  "path": "pieces/kanji_red_wood/0RY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/0RY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "1a3279756aeec48776968457d0b1e9390a46c33c7f69da303abba47fa62ef15a"
+ },
+ {
+  "id": "piece-kanji_red_wood/1FU.svg",
+  "path": "pieces/kanji_red_wood/1FU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/1FU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "90d76553bbc83ebf6f542c5910e7ded6d7a85710ece75e1520e2a0e9462acb06"
+ },
+ {
+  "id": "piece-kanji_red_wood/1KY.svg",
+  "path": "pieces/kanji_red_wood/1KY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/1KY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "486ff9aae7e2c77b7a414e76492072cb7321dff6f0c1be4a1714e4d639e786da"
+ },
+ {
+  "id": "piece-kanji_red_wood/1KE.svg",
+  "path": "pieces/kanji_red_wood/1KE.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/1KE.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "8344073be73f154bde9e7129c73dd6ee0dfc72e02556a523cc6c9f7aa8560593"
+ },
+ {
+  "id": "piece-kanji_red_wood/1GI.svg",
+  "path": "pieces/kanji_red_wood/1GI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/1GI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "dd60130b74f61848e84180728a4e1c087549da035b7c3818ca4547b3f28067f1"
+ },
+ {
+  "id": "piece-kanji_red_wood/1KI.svg",
+  "path": "pieces/kanji_red_wood/1KI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/1KI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "8d64f3a55257a6e472f2c1bc84459f54adeb3b86c4f3b1cd24f394908c87ec07"
+ },
+ {
+  "id": "piece-kanji_red_wood/1KA.svg",
+  "path": "pieces/kanji_red_wood/1KA.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/1KA.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "7f74dae8cadef1f02d797693d2def250fafdb38ef41aa8749482dc0f2ccdf878"
+ },
+ {
+  "id": "piece-kanji_red_wood/1HI.svg",
+  "path": "pieces/kanji_red_wood/1HI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/1HI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "d96d456bc9c28de75029a06fc84d480dcdec784facfc622b2f506447c3e33c64"
+ },
+ {
+  "id": "piece-kanji_red_wood/1OU.svg",
+  "path": "pieces/kanji_red_wood/1OU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/1OU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "854f1234ac97f0badede598aec66775ce98644438f6f4c7381c8ea05ac8c265c"
+ },
+ {
+  "id": "piece-kanji_red_wood/1GY.svg",
+  "path": "pieces/kanji_red_wood/1GY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/1GY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "1cb90b60b65aeabcdf7ce9d56fb8e2f43d454605cad7267198629cd8154ee83f"
+ },
+ {
+  "id": "piece-kanji_red_wood/1TO.svg",
+  "path": "pieces/kanji_red_wood/1TO.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/1TO.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "cfec8e6d78bd6ddd5cf895cc0c09ac5a346e8a93a88eca751d4f878b9b493f14"
+ },
+ {
+  "id": "piece-kanji_red_wood/1NY.svg",
+  "path": "pieces/kanji_red_wood/1NY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/1NY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "7c4ecd716015eb3ffee997c5c577ffdfa10c315d9f6652f451360c22d520dd1a"
+ },
+ {
+  "id": "piece-kanji_red_wood/1NK.svg",
+  "path": "pieces/kanji_red_wood/1NK.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/1NK.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "a0e2949dd4e8dc56a8ddb0540351a6820180089295c8185aa86e3c0707d77068"
+ },
+ {
+  "id": "piece-kanji_red_wood/1NG.svg",
+  "path": "pieces/kanji_red_wood/1NG.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/1NG.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "1175d0b655db38a63036b592df62579c624d6661db18485b0803f25146facb8e"
+ },
+ {
+  "id": "piece-kanji_red_wood/1UM.svg",
+  "path": "pieces/kanji_red_wood/1UM.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/1UM.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "90a611bf7141d25658ffa555ca1bc259bf7229896ad6db9572fb31498c33d7bb"
+ },
+ {
+  "id": "piece-kanji_red_wood/1RY.svg",
+  "path": "pieces/kanji_red_wood/1RY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_red_wood/1RY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "f3ca8d9e71817cb1341795b145cd38fb289fb3f5ec19ed4fba9ece2a505fab96"
+ },
+ {
+  "id": "piece-kanji_light/0FU.svg",
+  "path": "pieces/kanji_light/0FU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/0FU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "05de0de8b566d781328ceeeeea1c4b22d9f1b5ab6cc2637d5c7e98ab0a523bd7"
+ },
+ {
+  "id": "piece-kanji_light/0KY.svg",
+  "path": "pieces/kanji_light/0KY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/0KY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "113256baf05726a709a31396eb4a24a867287dfbca83bc930c69685142ea825c"
+ },
+ {
+  "id": "piece-kanji_light/0KE.svg",
+  "path": "pieces/kanji_light/0KE.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/0KE.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "cc2e7df11b6219635074cbd788214673f536091c95b22c2bfbf9d838c487e2ec"
+ },
+ {
+  "id": "piece-kanji_light/0GI.svg",
+  "path": "pieces/kanji_light/0GI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/0GI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "79474a1b958f5d5c87358eaec8463305615e68294ec60f7af037dd45212e1c59"
+ },
+ {
+  "id": "piece-kanji_light/0KI.svg",
+  "path": "pieces/kanji_light/0KI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/0KI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "df917dcacbafe785d7c30ccf393b86bbbdeb7f06b69ea72a6f2f4927df88703a"
+ },
+ {
+  "id": "piece-kanji_light/0KA.svg",
+  "path": "pieces/kanji_light/0KA.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/0KA.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "54c98aac5d863060d3367624339eed4093165dfa0eb957c994c1232e2cec5d03"
+ },
+ {
+  "id": "piece-kanji_light/0HI.svg",
+  "path": "pieces/kanji_light/0HI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/0HI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "ba92d5e2ac01eed30b3db0e4d7bb62e67a25ca3b4640d6c0e7578b1eaf829bf8"
+ },
+ {
+  "id": "piece-kanji_light/0OU.svg",
+  "path": "pieces/kanji_light/0OU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/0OU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "5a1234337aa1a733e803b1828b0fd5a87814e1ed66d1a1c5334c571c0f30955e"
+ },
+ {
+  "id": "piece-kanji_light/0GY.svg",
+  "path": "pieces/kanji_light/0GY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/0GY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "f70d8f6390f2979dae2321839b3fa3adeb242934e9fb31b333f154b49a436a06"
+ },
+ {
+  "id": "piece-kanji_light/0TO.svg",
+  "path": "pieces/kanji_light/0TO.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/0TO.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "da6ebd9d8dbbd5a0316b11de7565139ae21f7e4ba9a12b2f1ca56658bc545211"
+ },
+ {
+  "id": "piece-kanji_light/0NY.svg",
+  "path": "pieces/kanji_light/0NY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/0NY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "b3410dc44fc8a9027fe11da4b1050096c592a5ab1cc5c0213144f7eeefd490a5"
+ },
+ {
+  "id": "piece-kanji_light/0NK.svg",
+  "path": "pieces/kanji_light/0NK.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/0NK.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "255930131bb3b4b63125ecf0eeeb7412698eebd237207e317e234625a14a2990"
+ },
+ {
+  "id": "piece-kanji_light/0NG.svg",
+  "path": "pieces/kanji_light/0NG.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/0NG.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "cdffe8bcef1ecc9821758081216ac29bd77d23ae7eef9cc59d4a6ed080606d9f"
+ },
+ {
+  "id": "piece-kanji_light/0UM.svg",
+  "path": "pieces/kanji_light/0UM.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/0UM.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "b0cd3c52075ec3f6d6f6d889397440f7698da30a152d07aced9b318787213405"
+ },
+ {
+  "id": "piece-kanji_light/0RY.svg",
+  "path": "pieces/kanji_light/0RY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/0RY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "a728af4e89c9796493ccc6660bb3dc23388eddca1af1075a49d4f443331fdd96"
+ },
+ {
+  "id": "piece-kanji_light/1FU.svg",
+  "path": "pieces/kanji_light/1FU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/1FU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "065f298bd38df86860bbb24a76cc4a85a822b8ee7594e967f2f48e44bff0a7d5"
+ },
+ {
+  "id": "piece-kanji_light/1KY.svg",
+  "path": "pieces/kanji_light/1KY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/1KY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "6b2d519ee52dfc7aca1d0592659b97b0524c9214708634bf18dbeffdbfc90f61"
+ },
+ {
+  "id": "piece-kanji_light/1KE.svg",
+  "path": "pieces/kanji_light/1KE.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/1KE.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "73955b70bc357e8c1056e376f8dabe7dcfabeb2cba0e1b503b21323283f09af5"
+ },
+ {
+  "id": "piece-kanji_light/1GI.svg",
+  "path": "pieces/kanji_light/1GI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/1GI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "e94539112d4cbbc43d538d204418f5a00b47516887d9b21edeb185fa16279371"
+ },
+ {
+  "id": "piece-kanji_light/1KI.svg",
+  "path": "pieces/kanji_light/1KI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/1KI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "0670af4f24a57964eb88303a0df7029ddd6b79d8aa266a2ee8eb7bd7da50f525"
+ },
+ {
+  "id": "piece-kanji_light/1KA.svg",
+  "path": "pieces/kanji_light/1KA.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/1KA.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "a0769a8b4dce6599556b9a6b8fd521285a44e92adebd62217f2f4a0781124e05"
+ },
+ {
+  "id": "piece-kanji_light/1HI.svg",
+  "path": "pieces/kanji_light/1HI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/1HI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "c6a074271f80ad346c81bcf07bd368655a4760eda8515819a2b99bf71b20417d"
+ },
+ {
+  "id": "piece-kanji_light/1OU.svg",
+  "path": "pieces/kanji_light/1OU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/1OU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "72f45289a6a26519895fc95833db438a391cb362a7fd70ac7f23fe3ed1d02c97"
+ },
+ {
+  "id": "piece-kanji_light/1GY.svg",
+  "path": "pieces/kanji_light/1GY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/1GY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "f06e68dd5d485e2ba2ff4c8536f533aa673f2fe61d0ab39bc49f0bb1442e3e67"
+ },
+ {
+  "id": "piece-kanji_light/1TO.svg",
+  "path": "pieces/kanji_light/1TO.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/1TO.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "0ed22a12a3a1b20b7adbd389c1e643521c1c748d0d5d4f68d09de476931822fc"
+ },
+ {
+  "id": "piece-kanji_light/1NY.svg",
+  "path": "pieces/kanji_light/1NY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/1NY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "28e247c7d163ca0ed925934f287d42a2cae7dab7991191db24573651b8ca137c"
+ },
+ {
+  "id": "piece-kanji_light/1NK.svg",
+  "path": "pieces/kanji_light/1NK.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/1NK.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "515e8c1d0ce55280a33bafbbb4a8eef6eefe9989aa7b112b1c11444231c4008a"
+ },
+ {
+  "id": "piece-kanji_light/1NG.svg",
+  "path": "pieces/kanji_light/1NG.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/1NG.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "db873c302745d30ae2d00b69bffdb25c1e66011aca0ba6536f93d88e7335eacf"
+ },
+ {
+  "id": "piece-kanji_light/1UM.svg",
+  "path": "pieces/kanji_light/1UM.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/1UM.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "3c139b87b28ba915fdd710983fe4d4f198d8488c12ab615ec3b7d7f5d63d8459"
+ },
+ {
+  "id": "piece-kanji_light/1RY.svg",
+  "path": "pieces/kanji_light/1RY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_light/1RY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "ecfda08b33ed987e39a1d266455710294f6941f2e01f28986794f72b9d2f4cce"
+ },
+ {
+  "id": "piece-kanji_brown/0FU.svg",
+  "path": "pieces/kanji_brown/0FU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/0FU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "e016c72c949bd1bb6948e4044bb5465ac66c0db15018568cacfb4a451acee732"
+ },
+ {
+  "id": "piece-kanji_brown/0KY.svg",
+  "path": "pieces/kanji_brown/0KY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/0KY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "740e79d4a247a135228623a21d68251c6f29f9347c53fbb5ba5aaacb64989bf7"
+ },
+ {
+  "id": "piece-kanji_brown/0KE.svg",
+  "path": "pieces/kanji_brown/0KE.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/0KE.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "b04b4d244990bfebdb61c35297638b0fdd7130aa487e975af54c5f20e56b5195"
+ },
+ {
+  "id": "piece-kanji_brown/0GI.svg",
+  "path": "pieces/kanji_brown/0GI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/0GI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "213ce0571782c09f841cc0e040e99a87f1be78d3edb4b229781ed54553732a2f"
+ },
+ {
+  "id": "piece-kanji_brown/0KI.svg",
+  "path": "pieces/kanji_brown/0KI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/0KI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "ca859367a5a133b14169ec3df54b2eba443c132ef38686f176f7a3b7dc1722c2"
+ },
+ {
+  "id": "piece-kanji_brown/0KA.svg",
+  "path": "pieces/kanji_brown/0KA.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/0KA.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "058bffc8ec4ffc9122696f6ccba2130300d32044fc70bb25fe4eaab2c7fe94a2"
+ },
+ {
+  "id": "piece-kanji_brown/0HI.svg",
+  "path": "pieces/kanji_brown/0HI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/0HI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "3db59a1043dd3863b14a6eb8d54b677bcb2de8a8a80617db8714afaf82b8ccec"
+ },
+ {
+  "id": "piece-kanji_brown/0OU.svg",
+  "path": "pieces/kanji_brown/0OU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/0OU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "fb4a3ae86d0459afbf94020f64bdfbac5ad833e4fddc722d5cf50cd09941edd4"
+ },
+ {
+  "id": "piece-kanji_brown/0GY.svg",
+  "path": "pieces/kanji_brown/0GY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/0GY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "bf3aba70585d06b819d77f73359487de5f836313873632f52fa8ccb55843650f"
+ },
+ {
+  "id": "piece-kanji_brown/0TO.svg",
+  "path": "pieces/kanji_brown/0TO.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/0TO.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "b1dc32e739e6959ca89928c5359c39885d48fc008e0c49d3e493ea240cb8756b"
+ },
+ {
+  "id": "piece-kanji_brown/0NY.svg",
+  "path": "pieces/kanji_brown/0NY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/0NY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "3cec90253c8c707d16ae31103b991a20f8390f62abfb6248110d08903a38c361"
+ },
+ {
+  "id": "piece-kanji_brown/0NK.svg",
+  "path": "pieces/kanji_brown/0NK.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/0NK.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "3e7ba3f0e197cad5e416b1078ed886b75b2152e6b7066ab65a7cc81049bd0944"
+ },
+ {
+  "id": "piece-kanji_brown/0NG.svg",
+  "path": "pieces/kanji_brown/0NG.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/0NG.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "b2272be1fc0d75b0679d1d3de399fe7dfe0e298e7978e98e3285f1b2cb6500ba"
+ },
+ {
+  "id": "piece-kanji_brown/0UM.svg",
+  "path": "pieces/kanji_brown/0UM.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/0UM.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "9472292b78059e177c11861e4ae06c7ce81e0bde96d5e501c9778048946bc884"
+ },
+ {
+  "id": "piece-kanji_brown/0RY.svg",
+  "path": "pieces/kanji_brown/0RY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/0RY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "79bc2a5ceb8ed9040fc36a00622856d64fbb25fbdf66c1021713732cb938f2be"
+ },
+ {
+  "id": "piece-kanji_brown/1FU.svg",
+  "path": "pieces/kanji_brown/1FU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/1FU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "970cc452e4b4aa236fc42124d066321e624fe4a093ed8723aafe92a5a8ead7c0"
+ },
+ {
+  "id": "piece-kanji_brown/1KY.svg",
+  "path": "pieces/kanji_brown/1KY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/1KY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "969043ccffd403bd8fbe492b557e10db23cfb9a8094b07fe8e1498b035f87bbb"
+ },
+ {
+  "id": "piece-kanji_brown/1KE.svg",
+  "path": "pieces/kanji_brown/1KE.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/1KE.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "f111267cad549dbf6474b71a2c388da1153ff0fa36111d65d0ccef74621bb5ac"
+ },
+ {
+  "id": "piece-kanji_brown/1GI.svg",
+  "path": "pieces/kanji_brown/1GI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/1GI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "c8e8399923fba94a75f614b5c1fefd3b0c5f25b7c526a639a6076f9d12448b6b"
+ },
+ {
+  "id": "piece-kanji_brown/1KI.svg",
+  "path": "pieces/kanji_brown/1KI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/1KI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "9ac6f5a362c7a77254273f90d4554599856ec7201ddc0bbede070fbe83b875e6"
+ },
+ {
+  "id": "piece-kanji_brown/1KA.svg",
+  "path": "pieces/kanji_brown/1KA.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/1KA.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "89e1c426075359be109e5a41bf2db08ac61e13fc7aae157765710b91006a9728"
+ },
+ {
+  "id": "piece-kanji_brown/1HI.svg",
+  "path": "pieces/kanji_brown/1HI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/1HI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "becf496e9a9d7275f93db8c854b721156a00517cb359f4009f41e258ee3e3fc7"
+ },
+ {
+  "id": "piece-kanji_brown/1OU.svg",
+  "path": "pieces/kanji_brown/1OU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/1OU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "e5ff744e21541fbed97d08734a8f9b17aef320d240a12dd38914075a07ac5690"
+ },
+ {
+  "id": "piece-kanji_brown/1GY.svg",
+  "path": "pieces/kanji_brown/1GY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/1GY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "2bb81cd0281e4365fb6792bf8cc69e2bff92f256a0346ce32ba6027598fb526f"
+ },
+ {
+  "id": "piece-kanji_brown/1TO.svg",
+  "path": "pieces/kanji_brown/1TO.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/1TO.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "8969070be2ba7cd68f2c78c9579e6e1771e047430ebed2c20ae4260edf1b98e3"
+ },
+ {
+  "id": "piece-kanji_brown/1NY.svg",
+  "path": "pieces/kanji_brown/1NY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/1NY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "c3a29ab43234ad4e349b342dc1ca3124a255f284260436f7a7647afa5c4c82d5"
+ },
+ {
+  "id": "piece-kanji_brown/1NK.svg",
+  "path": "pieces/kanji_brown/1NK.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/1NK.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "178db3bf206142b4fba6b0404f510394a79b6cf55037d5bb67ced38524e822ff"
+ },
+ {
+  "id": "piece-kanji_brown/1NG.svg",
+  "path": "pieces/kanji_brown/1NG.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/1NG.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "239608f4a664609cf0108e48aedb488d0a5ddb31e3fa021a114dbb67cebd9bad"
+ },
+ {
+  "id": "piece-kanji_brown/1UM.svg",
+  "path": "pieces/kanji_brown/1UM.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/1UM.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "df1cc5e2bc1ea07512779a5a99c627dcaf4c36145fa632630a2a427ba965c398"
+ },
+ {
+  "id": "piece-kanji_brown/1RY.svg",
+  "path": "pieces/kanji_brown/1RY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/kanji_brown/1RY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "fc45cf0d25bf775566b272a76599ff1653db4e6638751c992d16847be9be9ade"
+ },
+ {
+  "id": "piece-1kanji_3d/0FU.svg",
+  "path": "pieces/1kanji_3d/0FU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/0FU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "049fe3017e7455eccddd1e91b2cd67c2607e08077c68bd10a63b01118ed43389"
+ },
+ {
+  "id": "piece-1kanji_3d/0KY.svg",
+  "path": "pieces/1kanji_3d/0KY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/0KY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "a32c7698dc7c6997d4e41a97b2677019aae9845aecc91b945ec9fdda89e47841"
+ },
+ {
+  "id": "piece-1kanji_3d/0KE.svg",
+  "path": "pieces/1kanji_3d/0KE.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/0KE.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "8c5d8debe6f347b326eb925986e4e8ed64d0370b7f8c23967414f381cba00a4e"
+ },
+ {
+  "id": "piece-1kanji_3d/0GI.svg",
+  "path": "pieces/1kanji_3d/0GI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/0GI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "ad6b670159af86afa447f0e1af9274ce8d980a97edcf81686465e209b54cc3b4"
+ },
+ {
+  "id": "piece-1kanji_3d/0KI.svg",
+  "path": "pieces/1kanji_3d/0KI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/0KI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "a7d4c3ede311394d3e7c87c4d8457397f03ae00ae8a68d436b7fd43c5bb02682"
+ },
+ {
+  "id": "piece-1kanji_3d/0KA.svg",
+  "path": "pieces/1kanji_3d/0KA.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/0KA.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "dfa26f4fe687cbccd65fe19a043d8265af27289f491a83af3860d2a70e6c668e"
+ },
+ {
+  "id": "piece-1kanji_3d/0HI.svg",
+  "path": "pieces/1kanji_3d/0HI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/0HI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "0715594b2d698ba7e56783e87ff9e66df55d096419040b031fa9afd3ae6288c4"
+ },
+ {
+  "id": "piece-1kanji_3d/0OU.svg",
+  "path": "pieces/1kanji_3d/0OU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/0OU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "f3b7098b20a8d2d72368f6e9ca88e1793bbffd777ba40db778006001869bd5ea"
+ },
+ {
+  "id": "piece-1kanji_3d/0GY.svg",
+  "path": "pieces/1kanji_3d/0GY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/0GY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "08ccd303c995cd488d33ceb191f114d706bec80ef46bc9a0047036782f5a1e5e"
+ },
+ {
+  "id": "piece-1kanji_3d/0TO.svg",
+  "path": "pieces/1kanji_3d/0TO.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/0TO.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "345b6dc3c479808617816bac462d9416fca3cba60ca8f70eae0590fcbba1d1c3"
+ },
+ {
+  "id": "piece-1kanji_3d/0NY.svg",
+  "path": "pieces/1kanji_3d/0NY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/0NY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "5f1883f507fb6cacc72d87a84dbe521da8c61947bd939cf28ee6d5cc9698ff56"
+ },
+ {
+  "id": "piece-1kanji_3d/0NK.svg",
+  "path": "pieces/1kanji_3d/0NK.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/0NK.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "466eeddec6d6c3ca99bb9da9fae9612d911cc6be01de0ddbe23c1cc84dfe721c"
+ },
+ {
+  "id": "piece-1kanji_3d/0NG.svg",
+  "path": "pieces/1kanji_3d/0NG.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/0NG.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "2ba7a3bbcd707b739edb282a835f5333adfc3128d9fd3f496420f128128b028f"
+ },
+ {
+  "id": "piece-1kanji_3d/0UM.svg",
+  "path": "pieces/1kanji_3d/0UM.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/0UM.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "18b473f5e451c37073e3fc785fb118e33cc53ffc747f1bc889d05cd42d422e8e"
+ },
+ {
+  "id": "piece-1kanji_3d/0RY.svg",
+  "path": "pieces/1kanji_3d/0RY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/0RY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "f53afbcb46919bff999e5563b2b273f4e266b5ab9a30ae2e7f30ef5fa865ea4d"
+ },
+ {
+  "id": "piece-1kanji_3d/1FU.svg",
+  "path": "pieces/1kanji_3d/1FU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/1FU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "522f679820131001aec84d8996b3949ba7a76564bbec40712986b38472192ced"
+ },
+ {
+  "id": "piece-1kanji_3d/1KY.svg",
+  "path": "pieces/1kanji_3d/1KY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/1KY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "4f6bf897ad2965198bcbdb673753fe28c3d1f252a71868313c3b3068bf4074f4"
+ },
+ {
+  "id": "piece-1kanji_3d/1KE.svg",
+  "path": "pieces/1kanji_3d/1KE.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/1KE.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "29557deb29a616026a6cfc8d8c10718ef1974881ba4184963291594c85c86954"
+ },
+ {
+  "id": "piece-1kanji_3d/1GI.svg",
+  "path": "pieces/1kanji_3d/1GI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/1GI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "5019a96bcf7fd8532b7a1efeb01d71ac3fa6cdfda65310ef21a11871ea4f43be"
+ },
+ {
+  "id": "piece-1kanji_3d/1KI.svg",
+  "path": "pieces/1kanji_3d/1KI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/1KI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "f72038db79ef4c8a36ebbb59b3e54cc798ab435aaf233198fec0493631f03503"
+ },
+ {
+  "id": "piece-1kanji_3d/1KA.svg",
+  "path": "pieces/1kanji_3d/1KA.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/1KA.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "2f3c3f7764d4671a3ee980bbc5e4cdc3f255eea59647a20498e227614e48f368"
+ },
+ {
+  "id": "piece-1kanji_3d/1HI.svg",
+  "path": "pieces/1kanji_3d/1HI.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/1HI.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "834aabfc3e0275f0c51d7f42e0e39c6d8b0dc4bd001881c8db39f0eb5d810137"
+ },
+ {
+  "id": "piece-1kanji_3d/1OU.svg",
+  "path": "pieces/1kanji_3d/1OU.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/1OU.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "18e6e913c8ae9288e36843b2daac57f21eba6f1946f60e2c3c9891c58f3bc9a9"
+ },
+ {
+  "id": "piece-1kanji_3d/1GY.svg",
+  "path": "pieces/1kanji_3d/1GY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/1GY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "9835e22f0b07b5d58b6bfd97ea28b1c7624410cd5668623585854e1c899654f7"
+ },
+ {
+  "id": "piece-1kanji_3d/1TO.svg",
+  "path": "pieces/1kanji_3d/1TO.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/1TO.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "3447f8f40c61dda4ff3e13add986d1858d7b2a4501da54564dfc2ac60990d51f"
+ },
+ {
+  "id": "piece-1kanji_3d/1NY.svg",
+  "path": "pieces/1kanji_3d/1NY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/1NY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "f27ae2750102e4612749a7fb1f16c1f15f0589db94c5a970855c1f98aa645b38"
+ },
+ {
+  "id": "piece-1kanji_3d/1NK.svg",
+  "path": "pieces/1kanji_3d/1NK.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/1NK.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "6aaec254d9599c793e22912aa403eed82ef420c3906fb3b01adad619b0764b05"
+ },
+ {
+  "id": "piece-1kanji_3d/1NG.svg",
+  "path": "pieces/1kanji_3d/1NG.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/1NG.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "aa4395a125d0e0febfd3c0e61e97180da8b7fef3cec8e5c6e002fbe351ef8586"
+ },
+ {
+  "id": "piece-1kanji_3d/1UM.svg",
+  "path": "pieces/1kanji_3d/1UM.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/1UM.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "c148cb0391af216acab35e879b2308085a4d11f1f3ac57f4c5cb8480d74f1331"
+ },
+ {
+  "id": "piece-1kanji_3d/1RY.svg",
+  "path": "pieces/1kanji_3d/1RY.svg",
+  "url": "https://raw.githubusercontent.com/WandererXII/lishogi/5c1eadc139047dd4e11ce54476978703d07ff338/ui/@build/pieces/assets/standard/1kanji_3d/1RY.svg",
+  "usage": "CC BY 4.0",
+  "sha256": "9cc6d2ed6f95faefa64f1e73349d7729c45ca54d7d4d30ff1f66cce992fc1e6d"
+ },
+ {
+  "id": "LiuJianMaoCao-ttf",
+  "path": "fonts/cursive/liujianmaocao.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/liujianmaocao/LiuJianMaoCao-Regular.ttf",
+  "usage": "OFL",
+  "sha256": "cab396b91a5b7c0b4005a35891180d06e6751f5ac261fe680aec65c1ae209033"
+ },
+ {
+  "id": "LiuJianMaoCao-txt",
+  "path": "fonts/cursive/liujianmaocao.txt",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/liujianmaocao/OFL.txt",
+  "usage": "OFL",
+  "sha256": "ff56684b0212481e7c3886c26d5a655de9b211c8119e5ccc756138a97b066acc"
+ }
+]

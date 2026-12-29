@@ -1,0 +1,419 @@
+import type { Candidate, Corners } from "../vision/board.ts";
+import { BASE, PIECES } from "../vision/chars.ts";
+import type { Point } from "../vision/image.ts";
+import { KINDS, toKif, toSfen, type Owner, type Piece } from "../shogi/position.ts";
+import { SHOT, type Reply, type Request, type Shot } from "./messages.ts";
+import {
+  MOST, acceptBoard, acceptHand, blankState, fromReading, handsOf, hints, issues, missing, setHand, setSquare, setTurn, swapHands, takeMissing, toPosition,
+  turnAround, type State,
+} from "./state.ts";
+
+const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
+const SVG = "http://www.w3.org/2000/svg";
+
+/** Started by the first picture, since on the web it downloads the model. */
+let worker: Worker | null = null;
+let serial = 0;
+let state: State | null = null;
+let boards: Candidate[] = [];
+let corners: Corners | null = null;
+let about = "";
+/** The whole picture, of which the canvas shows the chosen part. */
+let original: HTMLCanvasElement | null = null;
+type Area = [x: number, y: number, w: number, h: number];
+let area: Area = [0, 0, 0, 0];
+/** Whether the user is choosing that part anew. */
+let trimming = false;
+/** Whether the user changed what was read, which a new reading would undo. */
+let edited = false;
+
+function ask(request: Omit<Request, "id">): Promise<Reply | null> {
+  const id = ++serial;
+  const current = (worker ??= new Worker("worker.js", { type: "module" }));
+  current.postMessage({ ...request, id });
+  return new Promise((resolve, reject) => {
+    const listen = ({ data }: MessageEvent<Reply>) => {
+      if (data.id !== id) return;
+      current.removeEventListener("message", listen);
+      if (data.error) reject(new Error(data.error));
+      // A newer picture has replaced this one.
+      else resolve(id === serial ? data : null);
+    };
+    current.addEventListener("message", listen);
+  });
+}
+
+const progress = (text: string) => void ($("progress").textContent = text);
+
+async function show(request: Omit<Request, "id">) {
+  progress(worker || location.protocol === "chrome-extension:" ? "読み取っています…" : "読み取っています…（初回は読み取り用のデータをダウンロードします）");
+  document.body.setAttribute("aria-busy", "true");
+  try {
+    const reply = await ask(request);
+    if (!reply) return;
+    ({ boards, corners } = reply);
+    state = reply.reading ? fromReading(reply.reading, about) : blankState();
+    edited = false;
+    progress(reply.reading ? "読み取りました。元の図と見比べてからコピーしてください" : "盤が見つかりません。元の図で盤を囲むようにドラッグするか、下の盤に入力してください");
+    draw();
+  } catch (error) {
+    progress(`読み取れませんでした: ${(error as Error).message}`);
+  } finally {
+    document.body.removeAttribute("aria-busy");
+  }
+}
+
+async function load(blob: Blob, near?: Point, text = "", crop?: Area) {
+  const bitmap = await createImageBitmap(blob).catch(() => null);
+  if (!bitmap) return progress("画像として開けませんでした");
+  about = text;
+  const canvas = document.createElement("canvas");
+  // A page seldom has more pixels; larger pictures gain nothing from them.
+  const scale = Math.min(1, 4000 / Math.max(bitmap.width, bitmap.height));
+  [canvas.width, canvas.height] = [Math.round(bitmap.width * scale), Math.round(bitmap.height * scale)];
+  const context = canvas.getContext("2d")!;
+  context.fillStyle = "#fff";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  original = canvas;
+  $("empty").hidden = true;
+  $("source").hidden = false;
+  await use(crop ? (crop.map((v) => Math.round(v * scale)) as Area) : [0, 0, canvas.width, canvas.height], near && [near[0] * scale, near[1] * scale]);
+}
+
+function paint([x, y, w, h]: Area) {
+  const canvas = $<HTMLCanvasElement>("image");
+  [canvas.width, canvas.height] = [w, h];
+  const context = canvas.getContext("2d", { willReadFrequently: true })!;
+  context.drawImage(original!, -x, -y);
+  return context;
+}
+
+/** Reads one part of the picture. */
+async function use(part: Area, near?: Point) {
+  area = part;
+  state = null;
+  boards = [];
+  corners = null;
+  const context = paint(part);
+  trim(false);
+  draw();
+  await show({ image: context.getImageData(0, 0, part[2], part[3]), near });
+}
+
+function trim(on: boolean) {
+  if (on) paint([0, 0, original!.width, original!.height]);
+  else if (trimming) paint(area);
+  trimming = on;
+  $("trim").textContent = on ? "切り抜きをやめる" : "画像を切り抜き直す";
+  $("tip").textContent = on
+    ? "読み取る範囲を、持ち駒まで囲むようにドラッグしてください。"
+    : "青い枠が盤に合わないときは、四隅の丸を動かすか、図の盤を囲むようにドラッグしてください。";
+  drawOverlay();
+}
+
+function change(next: State) {
+  state = next;
+  edited = true;
+  draw();
+}
+
+function draw() {
+  drawOverlay();
+  $("result").hidden = !state;
+  if (!state) return;
+  const pending = new Set(issues(state).map((i) => i.field));
+  for (const [name, value] of [["view", state.directed && (state.flip ? "w" : "b")], ["turn", state.turn]])
+    for (const input of document.querySelectorAll<HTMLInputElement>(`input[name=${name}]`)) input.checked = input.value === value;
+  $("view").classList.toggle("open", pending.has("view"));
+  $("turn").classList.toggle("open", !state.turnKnown);
+  $("turnNote").textContent = state.turnNote;
+  drawBoard(state);
+  drawHand(state, "w", pending.has("w"));
+  drawHand(state, "b", pending.has("b"));
+  $("acceptBoard").hidden = !state.doubts.size;
+  drawSwap(state);
+  drawOutput(state);
+}
+
+function drawSwap(state: State) {
+  const { b, w } = handsOf(state);
+  $<HTMLButtonElement>("swapHands").disabled = !Object.keys(b).length && !Object.keys(w).length;
+}
+
+/** Everything that follows from the position, apart from its editors. */
+function drawOutput(state: State) {
+  const open = issues(state);
+  $("issues").replaceChildren(
+    ...open.map(({ text }) => Object.assign(document.createElement("li"), { textContent: text })),
+    ...hints(state).map((text) => Object.assign(document.createElement("li"), { textContent: text, className: "hint" })),
+  );
+  const position = toPosition(state);
+  $("sfen").textContent = toSfen(position);
+  $("copied").textContent = "";
+}
+
+const glyph = ({ name, owner }: Piece) => {
+  const span = document.createElement("span");
+  span.textContent = name;
+  span.className = owner;
+  return span;
+};
+
+const button = (text: string, act: () => void, label?: string) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = text;
+  if (label) b.ariaLabel = label;
+  b.onclick = act;
+  return b;
+};
+
+const who = (owner: Owner) => (owner === "b" ? "先手" : "後手");
+const RANKS = "一二三四五六七八九";
+
+function drawBoard({ board, doubts, flip }: State) {
+  // Shown the way the diagram is, so that both can be compared at a glance.
+  const at = (i: number) => (flip ? 80 - i : i);
+  const label = (text: string) => Object.assign(document.createElement("div"), { className: "label", textContent: text });
+  const focused = (document.activeElement as HTMLElement | null)?.dataset.square;
+  const cells: HTMLElement[] = [label("")];
+  for (let c = 0; c < 9; c++) cells.push(label(String(flip ? c + 1 : 9 - c)));
+  cells.push(label(""));
+  for (let r = 0; r < 9; r++) {
+    cells.push(label(""));
+    for (let c = 0; c < 9; c++) {
+      const i = at(r * 9 + c);
+      const piece = board[i];
+      const place = `${9 - (i % 9)}${RANKS[Math.floor(i / 9)]}`;
+      const b = button("", () => choose(i, place), `${place} ${piece ? who(piece.owner) + piece.name : "空"}${doubts.has(i) ? " 要確認" : ""}`);
+      if (piece) b.append(glyph({ ...piece, owner: flip ? (piece.owner === "b" ? "w" : "b") : piece.owner }));
+      b.classList.toggle("doubt", doubts.has(i));
+      b.dataset.square = String(i);
+      cells.push(b);
+    }
+    cells.push(label(RANKS[flip ? 8 - r : r]));
+  }
+  $("board").replaceChildren(...cells);
+  if (focused) document.querySelector<HTMLElement>(`[data-square="${focused}"]`)?.focus();
+}
+
+function drawHand(current: State, owner: Owner, open: boolean) {
+  const box = $(owner === "b" ? "handB" : "handW");
+  const { status, note } = current.hands[owner];
+  const hand = handsOf(current)[owner];
+  const title = document.createElement("div");
+  title.className = "title";
+  title.append(
+    Object.assign(document.createElement("strong"), { textContent: `${owner === "b" ? "☗先手" : "☖後手"}の持ち駒` }),
+    Object.assign(document.createElement("span"), { className: "note", textContent: status === "rest" ? `${note}（計算）` : note }),
+  );
+  if (open) title.append(button(Object.keys(hand).length ? "これで確定" : "なしで確定", () => change(acceptHand(state!, owner)), `${who(owner)}の持ち駒を確定`));
+  const left = missing(current);
+  if (status === "rest") title.append(button("なしにする", () => change(setHand(state!, owner, {})), `${who(owner)}の持ち駒をなしにする`));
+  if (Object.keys(left).length) title.append(button("残り全部を加える", () => change(takeMissing(state!, owner))));
+  const kinds = document.createElement("div");
+  kinds.className = "kinds";
+  for (const k of KINDS) {
+    const n = hand[k] ?? 0;
+    const kind = document.createElement("span");
+    kind.className = n ? "kind" : "kind none";
+    const set = (count: number) => setHand(state!, owner, { ...handsOf(state!)[owner], [k]: count });
+    const step = (by: number) => change(set((handsOf(state!)[owner][k] ?? 0) + by));
+    const count = Object.assign(document.createElement("input"), { type: "number", min: "0", max: String(MOST), value: String(n), ariaLabel: `${k}の枚数` });
+    // Replacing this editor while it is in use would swallow the next click.
+    count.oninput = () => {
+      state = set(Math.max(0, Math.trunc(Number(count.value)) || 0));
+      edited = true;
+      box.classList.remove("open");
+      kind.classList.toggle("none", !Number(count.value));
+      const rival = owner === "b" ? "w" : "b";
+      drawHand(state, rival, issues(state).some((i) => i.field === rival));
+      drawSwap(state);
+      drawOutput(state);
+    };
+    const less = button("−", () => step(-1), `${k}を減らす`);
+    const more = button("＋", () => step(1), `${k}を増やす`);
+    kind.append(Object.assign(document.createElement("b"), { textContent: k }), less, count, more);
+    kinds.append(kind);
+  }
+  box.classList.toggle("open", open);
+  // Drawing anew must not take the keyboard away from the count being changed.
+  const focused = box.contains(document.activeElement) ? document.activeElement!.ariaLabel : null;
+  box.replaceChildren(title, kinds);
+  if (focused) [...box.querySelectorAll<HTMLElement>("[aria-label]")].find((e) => e.ariaLabel === focused)?.focus();
+}
+
+function choose(i: number, place: string) {
+  const palette = $<HTMLDialogElement>("palette");
+  const pick = (piece: Piece | null) => {
+    palette.close();
+    change(setSquare(state!, i, piece));
+  };
+  const plain = [...PIECES].filter((k) => !(k in BASE)).reverse();
+  const rows = (["b", "w"] as const).flatMap((owner) =>
+    [plain, [...PIECES].filter((k) => k in BASE)].map((names) => {
+      const row = document.createElement("div");
+      row.className = "row";
+      row.append(who(owner), ...names.map((name) => {
+        const b = button("", () => pick({ name, owner }), `${who(owner)}${name}`);
+        b.append(glyph({ name, owner: (owner === "w") !== state!.flip ? "w" : "b" }));
+        return b;
+      }));
+      return row;
+    }),
+  );
+  const keep = state!.doubts.has(i) ? [button("このままでよい", () => pick(state!.board[i]))] : [];
+  palette.replaceChildren(
+    Object.assign(document.createElement("h2"), { textContent: place }),
+    ...rows, ...keep, button("空にする", () => pick(null)), button("閉じる", () => palette.close()),
+  );
+  palette.showModal();
+}
+
+function drawOverlay(box?: [Point, Point]) {
+  const canvas = $<HTMLCanvasElement>("image");
+  const svg = $<SVGSVGElement>("overlay");
+  svg.setAttribute("viewBox", `0 0 ${canvas.width} ${canvas.height}`);
+  svg.style.width = `${canvas.clientWidth}px`;
+  svg.style.height = `${canvas.clientHeight}px`;
+  const unit = canvas.width / (canvas.clientWidth || 1);
+  const make = (name: string, attributes: Record<string, string | number>) => {
+    const element = document.createElementNS(SVG, name);
+    for (const [k, v] of Object.entries(attributes)) element.setAttribute(k, String(v));
+    return element;
+  };
+  const outline = (points: Corners) => points.map((p) => p.join(",")).join(" ");
+  const parts: SVGElement[] = [];
+  const near = (a: Corners, b: Corners) => Math.hypot(a[0][0] - b[0][0], a[0][1] - b[0][1]) < 0.3 * Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]);
+  for (const board of boards.filter((b) => !trimming && b.score > 0.4 && !(corners && near(b.corners, corners)))) {
+    const other = make("polygon", { points: outline(board.corners), class: "other", "vector-effect": "non-scaling-stroke" });
+    other.addEventListener("click", () => void show({ corners: board.corners }));
+    parts.push(other);
+  }
+  if (trimming && !box) box = [[area[0], area[1]], [area[0] + area[2], area[1] + area[3]]];
+  if (corners && !trimming) {
+    parts.push(make("polygon", { points: outline(corners), class: "frame", "vector-effect": "non-scaling-stroke" }));
+    corners.forEach(([cx, cy], i) => parts.push(make("circle", { cx, cy, r: 7 * unit, "data-corner": i, "vector-effect": "non-scaling-stroke" })));
+  }
+  if (box) {
+    const [[a, b], [c, d]] = box;
+    parts.push(make("rect", { x: Math.min(a, c), y: Math.min(b, d), width: Math.abs(c - a), height: Math.abs(d - b), class: "drawn", "vector-effect": "non-scaling-stroke" }));
+  }
+  svg.replaceChildren(...parts);
+  $<HTMLButtonElement>("reread").disabled = !corners || trimming;
+}
+
+function watchOverlay() {
+  const svg = $<SVGSVGElement>("overlay");
+  const canvas = $<HTMLCanvasElement>("image");
+  const at = (event: PointerEvent): Point => {
+    const r = canvas.getBoundingClientRect();
+    return [((event.clientX - r.x) * canvas.width) / r.width, ((event.clientY - r.y) * canvas.height) / r.height];
+  };
+  let drag: { corner: number } | { from: Point; to: Point } | null = null;
+  svg.addEventListener("pointerdown", (event) => {
+    const corner = (event.target as Element).getAttribute("data-corner");
+    drag = corner !== null ? { corner: Number(corner) } : { from: at(event), to: at(event) };
+    if (corner !== null) svg.setPointerCapture(event.pointerId);
+  });
+  svg.addEventListener("pointermove", (event) => {
+    if (!drag) return;
+    if ("corner" in drag) {
+      const index = drag.corner;
+      corners = corners!.map((p, i) => (i === index ? at(event) : p)) as Corners;
+      return drawOverlay();
+    }
+    drag.to = at(event);
+    if (Math.hypot(drag.to[0] - drag.from[0], drag.to[1] - drag.from[1]) > canvas.width / 60) {
+      if (!svg.hasPointerCapture(event.pointerId)) svg.setPointerCapture(event.pointerId);
+      drawOverlay([drag.from, drag.to]);
+    }
+  });
+  svg.addEventListener("pointerup", () => {
+    const last = drag;
+    drag = null;
+    if (!last || "corner" in last) return;
+    const [[a, b], [c, d]] = [last.from, last.to];
+    if (trimming) {
+      const [left, right] = [a, c].map((v) => Math.round(Math.min(canvas.width, Math.max(0, v)))).sort((p, q) => p - q);
+      const [top, bottom] = [b, d].map((v) => Math.round(Math.min(canvas.height, Math.max(0, v)))).sort((p, q) => p - q);
+      return Math.min(right - left, bottom - top) < 60 ? drawOverlay() : void use([left, top, right - left, bottom - top]);
+    }
+    if (Math.min(Math.abs(c - a), Math.abs(d - b)) < 60) return drawOverlay();
+    const [x, y] = [Math.min(a, c), Math.min(b, d)];
+    const [w, h] = [Math.abs(c - a), Math.abs(d - b)];
+    // Look for the board inside the drawn box, or else take the box itself.
+    const inside = boards.find(({ corners: k }) => k.every(([px, py]) => x - w / 9 < px && px < x + w * 1.11 && y - h / 9 < py && py < y + h * 1.11));
+    void show({ corners: inside?.corners ?? [[x, y], [x + w, y], [x + w, y + h], [x, y + h]] });
+  });
+  new ResizeObserver(() => drawOverlay()).observe(canvas);
+  $("reread").onclick = () => corners && void show({ corners });
+  $("trim").onclick = () => trim(!trimming);
+  document.addEventListener("keydown", (event) => event.key === "Escape" && trimming && trim(false));
+}
+
+async function turn(flip: boolean) {
+  // Labels in the diagram keep their owner whichever way it is seen.
+  const reply = edited ? null : await ask({ view: flip });
+  if (!state) return;
+  state = turnAround(state, flip, reply?.reading ? fromReading(reply.reading, about) : null);
+  draw();
+}
+
+async function copy(text: string, what: string) {
+  await navigator.clipboard.writeText(text);
+  const open = issues(state!).length;
+  $("copied").textContent = `${what}をコピーしました${open ? `（未確認または不正な点が${open}件あります）` : ""}`;
+}
+
+function watchControls() {
+  for (const input of document.querySelectorAll<HTMLInputElement>("input[name=view]")) input.onchange = () => void turn(input.value === "w");
+  // A click also confirms the turn that is already chosen.
+  for (const input of document.querySelectorAll<HTMLInputElement>("input[name=turn]")) input.onclick = () => change(setTurn(state!, input.value as Owner));
+  $("swapHands").onclick = () => change(swapHands(state!));
+  $("acceptBoard").onclick = () => change(acceptBoard(state!));
+  $("copySfen").onclick = () => void copy(toSfen(toPosition(state!)), "SFEN");
+  $("copyKif").onclick = () => void copy(toKif(toPosition(state!)), "KIF");
+  $("saveKif").onclick = () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([toKif(toPosition(state!))], { type: "text/plain" }));
+    link.download = "position.kifu";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  };
+  const file = $<HTMLInputElement>("file");
+  file.onchange = () => {
+    if (file.files?.[0]) void load(file.files[0]);
+    file.value = "";
+  };
+  document.addEventListener("paste", (event) => {
+    const item = [...(event.clipboardData?.files ?? [])].find((f) => f.type.startsWith("image/"));
+    if (item) void load(item);
+    else progress("貼り付けた内容に画像がありません");
+  });
+  const over = (on: boolean) => document.body.classList.toggle("over", on);
+  document.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    over(true);
+  });
+  // Leaving for another element of the page is no departure.
+  document.addEventListener("dragleave", (event) => event.relatedTarget || over(false));
+  document.addEventListener("drop", (event) => {
+    event.preventDefault();
+    over(false);
+    const files = [...(event.dataTransfer?.files ?? [])];
+    const item = files.find((f) => f.type.startsWith("image/")) ?? files[0];
+    if (item) void load(item);
+    else progress("画像ファイルをドロップしてください");
+  });
+}
+
+watchOverlay();
+watchControls();
+if (location.hash === `#${SHOT}`) {
+  history.replaceState(null, "", location.pathname);
+  const { [SHOT]: shot } = await chrome.storage.session.get<{ [SHOT]?: Shot }>(SHOT);
+  await chrome.storage.session.remove(SHOT);
+  if (shot) await load(await (await fetch(shot.image)).blob(), shot.near ?? undefined, shot.about, shot.crop);
+}
