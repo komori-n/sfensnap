@@ -1,6 +1,8 @@
 import { LOST, SHOT, type Picked, type Shot } from "./messages.ts";
 
 async function choose(tab: chrome.tabs.Tab) {
+  // Our own page would only open itself again and again.
+  if ((await chrome.runtime.getContexts({ contextTypes: ["TAB"], tabIds: [tab.id!] })).length) return;
   const target = { tabId: tab.id! };
   try {
     // A page that never finishes loading would otherwise wait for ever.

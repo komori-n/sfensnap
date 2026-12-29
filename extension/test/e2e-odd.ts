@@ -133,6 +133,28 @@ const steps: [string, () => Promise<void>][] = [
     await start(zoomed);
     assert.equal(await sfen(await chosen(() => zoomed.mouse.click(400, 400))), READ);
   }],
+  ["the icon on our own page, which must not open another", async () => {
+    const app = await context.newPage();
+    await app.goto(OURS);
+    await app.waitForTimeout(300);
+    const count = context.pages().length;
+    const enabled = await context.serviceWorkers()[0].evaluate(async () => {
+      const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+      (chrome.action.onClicked as unknown as { dispatch(tab: chrome.tabs.Tab): void }).dispatch(tab);
+      return chrome.action.isEnabled(tab.id);
+    });
+    await app.waitForTimeout(1500);
+    assert.equal(context.pages().length, count);
+    assert.equal(enabled, false);
+    // The same tab works again once it shows another page.
+    await app.goto(url + "plain");
+    assert.equal(await context.serviceWorkers()[0].evaluate(async () => {
+      const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+      return chrome.action.isEnabled(tab.id);
+    }), true);
+    await start(app);
+    await app.keyboard.press("Escape");
+  }],
   ["a page that never finishes loading", async () => {
     const page = await visit("hanging");
     await page.waitForFunction(() => document.querySelector("#game svg"));

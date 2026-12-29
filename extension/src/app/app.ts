@@ -549,6 +549,11 @@ function watchControls() {
 
 watchOverlay();
 watchControls();
+if (location.protocol === "chrome-extension:") {
+  // There is nothing to photograph here, which the grey icon tells.
+  const tab = await chrome.tabs.getCurrent();
+  if (tab?.id !== undefined) await chrome.action.disable(tab.id);
+}
 const key = location.hash.slice(1);
 if (key === LOST) progress("画像を受け取れませんでした。もう一度撮影するか、画像を保存して、このタブにドロップしてください");
 else if (key.startsWith(SHOT) && location.protocol === "chrome-extension:") {
