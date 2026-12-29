@@ -19,6 +19,8 @@ export interface HandState {
 export interface State {
   /** Whether gote sits at the bottom of the diagram. */
   flip: boolean;
+  /** Whether the board is shown with gote at the bottom. */
+  seen: boolean;
   directed: boolean;
   board: (Piece | null)[];
   /** Squares whose reading needs a look. */
@@ -53,7 +55,7 @@ export function turnFrom(texts: string[]): { turn: Owner | null; note: string } 
 export function blankState(): State {
   const none = (): HandState => ({ status: "sure", hand: {}, note: "", blank: true });
   return {
-    flip: false, directed: true, board: Array(81).fill(null), doubts: new Set(), hands: { b: none(), w: none() },
+    flip: false, seen: false, directed: true, board: Array(81).fill(null), doubts: new Set(), hands: { b: none(), w: none() },
     turn: "b", turnNote: "", turnKnown: true,
   };
 }
@@ -75,6 +77,7 @@ export function fromReading(reading: Reading, about = ""): State {
   const turn = tsume ? { turn: "b" as const, note: "攻方の手番" } : turnFrom(texts);
   const state: State = {
     flip,
+    seen: flip,
     directed: reading.directed,
     board,
     doubts,
@@ -136,6 +139,7 @@ export function turnAround(state: State, flip: boolean, read: State | null, edit
   return {
     ...state,
     flip,
+    seen: flip,
     directed: true,
     board: [...state.board].reverse().map(swap),
     doubts: new Set([...state.doubts].map((i) => 80 - i)),
@@ -157,6 +161,12 @@ export function setHand(state: State, owner: Owner, hand: Hand, note = "入力")
 }
 
 export const acceptHand = (state: State, owner: Owner): State => setHand(state, owner, handsOf(state)[owner], "確認済み");
+
+/** Turns the board round and gives every piece to the other side, for a diagram seen from gote. The turn stays. */
+export function swapSides(state: State): State {
+  // The board on the screen turns with it, which shows that something happened.
+  return { ...turnAround(state, !state.flip, null), hands: swapHands(state).hands, seen: state.seen };
+}
 
 /** Exchanges the hands alone. One that was not read for certain stays so. */
 export function swapHands(state: State): State {

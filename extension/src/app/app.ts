@@ -4,7 +4,7 @@ import type { Point } from "../vision/image.ts";
 import { KINDS, toKif, toSfen, type Owner, type Piece } from "../shogi/position.ts";
 import { LOST, SHOT, files, type Reply, type Request, type Shot } from "./messages.ts";
 import {
-  MOST, acceptBoard, acceptHand, blankState, fromReading, handsOf, hints, issues, missing, setHand, setSquare, setTurn, swapHands, takeMissing, toPosition,
+  MOST, acceptBoard, acceptHand, blankState, fromReading, handsOf, hints, issues, missing, setHand, setSquare, setTurn, swapHands, swapSides, takeMissing, toPosition,
   turnAround, type State,
 } from "./state.ts";
 
@@ -267,7 +267,7 @@ const button = (text: string, act: () => void, label?: string) => {
 const who = (owner: Owner) => (owner === "b" ? "先手" : "後手");
 const RANKS = "一二三四五六七八九";
 
-function drawBoard({ board, doubts, flip }: State) {
+function drawBoard({ board, doubts, seen: flip }: State) {
   // Shown the way the diagram is, so that both can be compared at a glance.
   const at = (i: number) => (flip ? 80 - i : i);
   const label = (text: string) => Object.assign(document.createElement("div"), { className: "label", textContent: text });
@@ -363,7 +363,7 @@ function choose(i: number, place: string) {
       row.className = "row";
       row.append(who(owner), ...names.map((name) => {
         const b = button("", () => pick({ name, owner }), `${who(owner)}${name}`);
-        b.append(glyph({ name, owner: (owner === "w") !== state!.flip ? "w" : "b" }));
+        b.append(glyph({ name, owner: (owner === "w") !== state!.seen ? "w" : "b" }));
         return b;
       }));
       return row;
@@ -505,6 +505,7 @@ function watchControls() {
   for (const input of document.querySelectorAll<HTMLInputElement>("input[name=view]")) input.onchange = () => void turn(input.value === "w");
   // A click also confirms the turn that is already chosen.
   for (const input of document.querySelectorAll<HTMLInputElement>("input[name=turn]")) input.onclick = () => change(setTurn(state!, input.value as Owner), false);
+  $("swapSides").onclick = () => change(swapSides(state!));
   $("swapHands").onclick = () => change(swapHands(state!));
   $("acceptBoard").onclick = () => {
     change(acceptBoard(state!));

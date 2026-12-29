@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { parseSfen, toSfen } from "../src/shogi/position.ts";
 import {
-  acceptBoard, acceptHand, blankState, fromReading, handsOf, issues, missing, setHand, setSquare, setTurn, swapHands, takeMissing, toPosition, turnAround, turnFrom,
+  acceptBoard, acceptHand, blankState, fromReading, handsOf, issues, missing, setHand, setSquare, setTurn, swapHands, swapSides, takeMissing, toPosition, turnAround, turnFrom,
 } from "../src/app/state.ts";
 import type { Char } from "../src/vision/chars.ts";
 import { turnWord } from "../src/vision/text.ts";
@@ -147,6 +147,20 @@ test("hands can change sides, and back", () => {
   assert.deepEqual(fields(moved), ["b"]);
   assert.deepEqual(handsOf(swapHands(moved)), handsOf(rest));
   assert.deepEqual(missing(moved), {});
+});
+
+test("a diagram seen from gote is set right as a whole", () => {
+  // Read as if sente were at the bottom, though gote is.
+  const silver = side({ status: "read", hand: { 銀: 2 }, text: "持駒銀二" });
+  const right = "4k4/9/9/9/9/9/4p4/9/4K4 b - 1";
+  const wrong = fromReading(reading("4k4/9/4P4/9/9/9/9/9/4K4 b - 1", { sides: { b: gold, w: silver } }, 22));
+  const state = swapSides(wrong);
+  assert.deepEqual(state.board, parseSfen(right).board);
+  assert.deepEqual(handsOf(state), { b: { 銀: 2 }, w: { 金: 1 } });
+  assert.deepEqual([state.flip, state.seen, state.directed, state.turn], [true, false, true, wrong.turn]);
+  assert.deepEqual([...state.doubts], [...wrong.doubts].map((i) => 80 - i));
+  const back = swapSides(state);
+  assert.deepEqual([back.board, handsOf(back), back.flip], [wrong.board, handsOf(wrong), false]);
 });
 
 test("full totals clear a doubtful kind but not a doubtful promotion", () => {

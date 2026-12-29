@@ -60,6 +60,16 @@ try {
   await game.click("#swapHands");
   assert.equal(await copied(game, "#copySfen"), GAME);
 
+  // A diagram seen from gote is set right as a whole; the board on the screen turns too.
+  const corner = () => game.evaluate(() => document.querySelector("#board button")!.ariaLabel);
+  assert.match((await corner())!, /^9一 後手香/);
+  await game.click("#swapSides");
+  assert.equal(await copied(game, "#copySfen"), "1ns1kg1nl/3+L2+N2/pppp1p2p/6p2/9/9/PPPP1PP1P/5+r3/LN2K3L w BG2S2Prb2gs2p 1");
+  assert.match((await corner())!, /^9一 空/);
+  assert.equal(await game.isChecked("#view input[value=w]"), true);
+  await game.click("#swapSides");
+  assert.equal(await copied(game, "#copySfen"), GAME);
+
   // Correcting the board and a hand by hand.
   await game.click("[aria-label^='5一']");
   if (shots) await game.screenshot({ path: join(shots, "palette.png") });
