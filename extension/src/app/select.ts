@@ -37,8 +37,10 @@ function start(image: string) {
   document.documentElement.append(host);
 
   const abort = new AbortController();
+  let timer = 0;
   const stop = () => {
     abort.abort();
+    clearTimeout(timer);
     host.remove();
     delete window.sfensnapStop;
   };
@@ -66,7 +68,22 @@ function start(image: string) {
     if (next) Object.assign(frame.style, { left: `${next.x}px`, top: `${next.y}px`, width: `${next.w}px`, height: `${next.h}px` });
   };
 
+  /** Where the pointer is, once it has moved. */
+  let pointer: { x: number; y: number } | null = null;
+  /** While a new photograph is on its way the page works as usual. */
+  let hidden = false;
+  /** Parts of the page that scrolled away from the photograph. */
+  const stale = new Set<Element>();
+  const overStale = () =>
+    [...stale].some((element) => {
+      const { left, right, top, bottom } = element.getBoundingClientRect();
+      return !!pointer && pointer.x >= left && pointer.x <= right && pointer.y >= top && pointer.y <= bottom;
+    });
+
   on("pointermove", (event) => {
+    pointer = { x: event.clientX, y: event.clientY };
+    if (hidden) return;
+    if (overStale()) return moved();
     if (from) {
       const [x, y] = [Math.min(from.x, event.clientX), Math.min(from.y, event.clientY)];
       const [w, h] = [Math.abs(event.clientX - from.x), Math.abs(event.clientY - from.y)];
@@ -81,13 +98,14 @@ function start(image: string) {
     show(r ? { x: r.x, y: r.y, w: r.width, h: r.height } : null);
   });
   on("pointerdown", (event) => {
-    if (event.button) return;
+    if (event.button || hidden) return;
     event.preventDefault();
     event.stopPropagation();
     from = { x: event.clientX, y: event.clientY };
   });
   for (const type of ["click", "mousedown", "mouseup"] as const) {
     on(type, (event) => {
+      if (hidden) return;
       event.preventDefault();
       event.stopPropagation();
     });
@@ -104,7 +122,7 @@ function start(image: string) {
     // Let the click that follows reach our own layer, not the page.
     setTimeout(() => {
       stop();
-      void (whole(picked, chosen, at) ?? cut(image, chosen, picked, at)).then((shot) => send({ type: "picked", shot }));
+      void photograph(image).then((photo) => whole(photo, picked, chosen, at) ?? cut(image, photo, chosen, picked, at)).then((shot) => send({ type: "picked", shot }));
     });
   });
   on("keydown", (event) => {
@@ -114,8 +132,9 @@ function start(image: string) {
     stop();
   });
   // The photograph no longer matches the page, so take another one.
-  let timer = 0;
   const moved = () => {
+    hidden = true;
+    from = null;
     host.style.display = "none";
     clearTimeout(timer);
     timer = window.setTimeout(() => {
@@ -123,12 +142,54 @@ function start(image: string) {
       send({ type: "again" });
     }, 600);
   };
-  on("scroll", moved);
+  on("scroll", (event) => {
+    // A ticker elsewhere on the page scrolls for ever and does not matter until it is pointed at.
+    if (event.target instanceof Element) stale.add(event.target);
+    if (!(event.target instanceof Element) || overStale()) moved();
+  });
   on("resize", moved);
 }
 
+async function photograph(image: string): Promise<ImageBitmap> {
+  const bytes = Uint8Array.from(atob(image.slice(image.indexOf(",") + 1)), (c) => c.charCodeAt(0));
+  return createImageBitmap(new Blob([bytes], { type: "image/png" }));
+}
+
+/**
+ * Whether the page shows a picture as its file has it.
+ *
+ * Pieces may be laid over a picture of the board, and an animation may have
+ * moved on. Both are compared in blocks about as large as a small piece.
+ */
+function shownAsIs(photo: ImageBitmap, picture: HTMLCanvasElement, box: Box): boolean {
+  const [left, top] = [Math.max(0, box.x), Math.max(0, box.y)];
+  const [w, h] = [Math.min(window.innerWidth, box.x + box.w) - left, Math.min(window.innerHeight, box.y + box.h) - top];
+  const blocks = 24;
+  const grey = (source: CanvasImageSource, x: number, y: number, sw: number, sh: number) => {
+    const canvas = document.createElement("canvas");
+    [canvas.width, canvas.height] = [blocks * 8, blocks * 8];
+    const context = canvas.getContext("2d", { willReadFrequently: true })!;
+    context.imageSmoothingQuality = "high";
+    context.fillStyle = "#fff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(source, x, y, sw, sh, 0, 0, canvas.width, canvas.height);
+    const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+    const sums = new Float64Array(blocks * blocks);
+    for (let i = 0; i < data.length; i += 4) {
+      const [px, py] = [(i / 4) % canvas.width, Math.floor(i / 4 / canvas.width)];
+      sums[Math.floor(py / 8) * blocks + Math.floor(px / 8)] += (data[i] + data[i + 1] + data[i + 2]) / 3 / 64;
+    }
+    return sums;
+  };
+  const [sx, sy] = [photo.width / window.innerWidth, photo.height / window.innerHeight];
+  const [px, py] = [picture.width / box.w, picture.height / box.h];
+  const shown = grey(photo, left * sx, top * sy, w * sx, h * sy);
+  const file = grey(picture, (left - box.x) * px, (top - box.y) * py, w * px, h * py);
+  return shown.every((v, i) => Math.abs(v - file[i]) < 24);
+}
+
 /** A picture itself, which may be sharper than the page shows it or run off the screen. */
-function whole(picked: Element | null, box: Box, at: { x: number; y: number }): Promise<Shot> | null {
+function whole(photo: ImageBitmap, picked: Element | null, box: Box, at: { x: number; y: number }): Shot | null {
   const picture = picked?.matches("picture") ? picked.querySelector("img") : picked;
   if (!(picture instanceof HTMLImageElement) || !picture.complete || !picture.naturalWidth) return null;
   const [w, h] = [picture.naturalWidth, picture.naturalHeight];
@@ -140,7 +201,8 @@ function whole(picked: Element | null, box: Box, at: { x: number; y: number }): 
   try {
     canvas.getContext("2d")!.drawImage(picture, 0, 0, canvas.width, canvas.height);
     // Pictures from other sites may not be read, which leaves the photograph.
-    return Promise.resolve(shotOf(canvas, [((at.x - box.x) / box.w) * canvas.width, ((at.y - box.y) / box.h) * canvas.height], picked));
+    if (!shownAsIs(photo, canvas, box)) return null;
+    return shotOf(canvas, [((at.x - box.x) / box.w) * canvas.width, ((at.y - box.y) / box.h) * canvas.height], picked);
   } catch {
     return null;
   }
@@ -152,9 +214,7 @@ function shotOf(canvas: HTMLCanvasElement, near: [number, number], picked: Eleme
 }
 
 /** The framed part of the photographed page, along with the rest of it for a second choice. */
-async function cut(image: string, box: Box, picked: Element | null, at: { x: number; y: number }): Promise<Shot> {
-  const bytes = Uint8Array.from(atob(image.slice(image.indexOf(",") + 1)), (c) => c.charCodeAt(0));
-  const photo = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
+function cut(image: string, photo: ImageBitmap, box: Box, picked: Element | null, at: { x: number; y: number }): Shot {
   const scale = photo.width / window.innerWidth;
   const x = Math.max(0, Math.floor(box.x * scale));
   const y = Math.max(0, Math.floor(box.y * scale));

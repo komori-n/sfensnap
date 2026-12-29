@@ -1,4 +1,10 @@
+sfensnap itself and detector.onnx are under the MIT License in LICENSE.txt.
+
+--------------------------------------------------------------------------
 ONNX Runtime Web (ort/, worker.js)
+
+The parts of ONNX Runtime by others, such as Protocol Buffers and Abseil, are
+listed with their licenses in ONNXRUNTIME_NOTICES.txt.
 
 MIT License
 

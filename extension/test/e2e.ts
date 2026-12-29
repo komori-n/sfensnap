@@ -63,18 +63,23 @@ const PAGE = `<!doctype html><meta charset="utf-8"><title>test</title>
 <figure id="blind">${diagram(GAME, { flip: true, numbers: false, labels: false })}</figure>
 <div id="picture" style="display:flex;width:2700px"><img class="target" src="/game.png" width="1200" height="1000"><img src="/game.png" width="1200" height="1000"></div>
 <figure id="none"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Ccircle cx='200' cy='150' r='90'/%3E%3C/svg%3E" width="400" height="300"></figure>
+<div id="layered" style="position:relative;width:480px"><img src="/plain.png" width="480" height="400"><b style="position:absolute;left:214px;top:194px;font:27px/36px Diagram;width:36px;text-align:center">金</b></div>
+<div id="ticker" style="height:20px;width:200px;overflow:hidden;position:fixed;right:0;bottom:0"><div style="height:9000px"></div></div>
 <div style="height:1500px"></div>`;
 
-async function pick(context: BrowserContext, page: Page, id: string, kind = "svg"): Promise<Page> {
-  const service = context.serviceWorkers()[0];
-  await page.bringToFront();
-  await page.locator(`#${id} ${kind}`).first().scrollIntoViewIfNeeded();
-  await page.waitForTimeout(700);
-  await service.evaluate(async () => {
+async function photograph(context: BrowserContext, page: Page) {
+  await context.serviceWorkers()[0].evaluate(async () => {
     const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
     (chrome.action.onClicked as unknown as { dispatch(tab: chrome.tabs.Tab): void }).dispatch(tab);
   });
   await page.waitForFunction(() => document.documentElement.lastElementChild?.tagName === "DIV");
+}
+
+async function pick(context: BrowserContext, page: Page, id: string, kind = "svg"): Promise<Page> {
+  await page.bringToFront();
+  await page.locator(`#${id} ${kind}`).first().scrollIntoViewIfNeeded();
+  await page.waitForTimeout(700);
+  await photograph(context, page);
   const box = (await page.locator(`#${id} ${kind}`).first().boundingBox())!;
   const opened = context.waitForEvent("page");
   await page.mouse.move(box.x + 200, box.y + 200, { steps: 3 });
@@ -98,17 +103,22 @@ const work = mkdtempSync(join(tmpdir(), "sfensnap-"));
 const font = ["bizudmincho.ttf"].map((f) => join(fonts, f)).find(existsSync) ?? process.env.FONT;
 assert.ok(font, "no font for the test page");
 let picture: Uint8Array = new Uint8Array();
+let plain: Uint8Array = new Uint8Array();
 const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".wasm": "application/wasm", ".png": "image/png", ".txt": "text/plain" };
 /** The page for the web lies in a directory of its server, as on GitHub Pages. */
 const SITE = "/sfensnap/";
 let broken = false;
+/** The large files that the server handed out. */
+const sent: string[] = [];
 const server = createServer((request, response) => {
   if (!request.url!.startsWith(SITE)) return serve(request.url!, response);
   const file = join(root, "dist-web", request.url!.slice(SITE.length) || "index.html");
   if (!existsSync(file) || (broken && file.endsWith(".onnx.gz"))) return response.writeHead(404).end();
-  response.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" }).end(readFileSync(file));
+  if (/worker\.js|\.wasm|\.onnx/.test(file)) sent.push(file);
+  // As GitHub Pages does.
+  response.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream", "cache-control": "max-age=600" }).end(readFileSync(file));
 }).listen(0, "127.0.0.1");
-const serve = (path: string, response: ServerResponse) => void response.end(path === "/font.ttf" ? readFileSync(font) : path === "/game.png" ? picture : path === "/" ? PAGE : "");
+const serve = (path: string, response: ServerResponse) => void response.end(path === "/font.ttf" ? readFileSync(font) : path === "/game.png" ? picture : path === "/plain.png" ? plain : path === "/" ? PAGE : "");
 await new Promise((done) => server.once("listening", done));
 const url = `http://127.0.0.1:${(server.address() as { port: number }).port}/`;
 cpSync(join(root, "dist"), join(work, "extension"), { recursive: true });
@@ -135,6 +145,7 @@ try {
   await page.addStyleTag({ content: "#game svg { zoom: 3 }" }).then(async (style) => {
     picture = await page.locator("#game svg").screenshot();
     await style.evaluate((element) => (element as Element).remove());
+    plain = await page.locator("#game svg").screenshot();
   });
   await page.reload();
   await page.evaluate(() => document.fonts.ready);
@@ -182,6 +193,10 @@ try {
   await game.click("[aria-label='先手の持ち駒'] [aria-label='飛を増やす']");
   assert.match(await copied(game, "#copySfen"), / w 2RB2GS30Pbg2s2p 1$/);
   assert.match((await game.textContent("#copied"))!, /不正/);
+  // The editor never shows a count that the output does not have.
+  await game.fill("[aria-label='先手の持ち駒'] [aria-label='歩の枚数']", "300");
+  assert.equal(await game.inputValue("[aria-label='先手の持ち駒'] [aria-label='歩の枚数']"), "99");
+  assert.match((await game.textContent("#sfen"))!, /99P/);
 
   // A picked picture is read whole and alone, though it runs off the screen and has neighbours.
   const large = await pick(context, page, "picture", "img");
@@ -235,19 +250,57 @@ try {
   await blind.click("#turn input[value=w]");
   assert.equal(await copied(blind, "#copySfen"), GAME);
 
+  // Labelled hands stay with their owner when the turn was named first; typing in a worked-out hand settles its heading.
+  const named = await pick(context, page, "game");
+  await named.click("#turn input[value=w]");
+  await named.click("[aria-label='先手の持ち駒'] [aria-label='歩を増やす']");
+  await named.click("#view input[value=w]");
+  await named.waitForFunction(() => document.querySelector("#board .label:nth-child(2)")!.textContent === "1");
+  assert.match((await named.textContent("#sfen"))!, / w RB2GS3Pbg2s2p 1$/);
+  const typed = await pick(context, page, "problem");
+  assert.match((await typed.textContent("#handW .title"))!, /計算/);
+  await typed.fill("#handW [aria-label='歩の枚数']", "3");
+  assert.doesNotMatch((await typed.textContent("#handW .title"))!, /計算/);
+
   // Scrolling while choosing takes a new photograph.
-  const service = context.serviceWorkers()[0];
   await page.bringToFront();
-  await service.evaluate(async () => {
-    const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
-    (chrome.action.onClicked as unknown as { dispatch(tab: chrome.tabs.Tab): void }).dispatch(tab);
-  });
-  await page.waitForFunction(() => document.documentElement.lastElementChild?.tagName === "DIV");
+  await photograph(context, page);
   await page.evaluate(() => scrollTo(0, 0));
   await page.waitForFunction(() => document.documentElement.lastElementChild?.tagName !== "DIV");
   await page.waitForFunction(() => document.documentElement.lastElementChild?.tagName === "DIV");
   await page.keyboard.press("Escape");
   assert.equal(await page.evaluate(() => document.documentElement.lastElementChild?.tagName), "BODY");
+  // Giving up right after a scroll stays given up.
+  await photograph(context, page);
+  await page.evaluate(() => scrollTo(0, 40));
+  await page.waitForFunction(() => (document.documentElement.lastElementChild as HTMLElement).style.display === "none");
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(1200);
+  assert.equal(await page.evaluate(() => document.documentElement.lastElementChild?.tagName), "BODY");
+
+  // Something that scrolls for ever elsewhere does not get in the way.
+  await page.evaluate(() => void setInterval(() => (document.getElementById("ticker")!.scrollTop += 1), 50));
+  const ticking = await pick(context, page, "game");
+  assert.equal(await copied(ticking, "#copySfen"), GAME.replace(" w ", " b "));
+
+  // Pieces laid over a picture of the board are read as they are seen.
+  const layered = await pick(context, page, "layered", "img");
+  const seen = await copied(layered, "#copySfen");
+  assert.equal(parseSfen(seen).board[40]?.name, "金", seen);
+
+  // Pictures handed over at the same time reach their own pages.
+  const pages = context.pages().length;
+  await context.serviceWorkers()[0].evaluate(async (images) => {
+    const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+    const message = chrome.runtime.onMessage as unknown as { dispatch(message: unknown, sender: unknown, reply: unknown): void };
+    for (const image of images) message.dispatch({ type: "picked", shot: { image, near: null, about: "" } }, { tab }, () => {});
+  }, [plain, await page.locator("#problem svg").screenshot()].map((png) => `data:image/png;base64,${Buffer.from(png).toString("base64")}`));
+  while (context.pages().length < pages + 2) await page.waitForTimeout(50);
+  const both = await Promise.all(context.pages().slice(pages).map(async (app) => {
+    await app.waitForFunction(() => /読み取りました/.test(document.getElementById("progress")!.textContent!), null, { timeout: 30000 });
+    return (await app.textContent("#sfen"))!.split(" ")[0];
+  }));
+  assert.deepEqual(both.sort(), [GAME, PROBLEM].map((sfen) => sfen.split(" ")[0]).sort());
 
   // Without a network the extension still starts and reads a file.
   await context.setOffline(true);
@@ -265,11 +318,9 @@ try {
   const troubles: string[] = [];
   web.on("console", (m) => m.type() === "error" && troubles.push(m.text()));
   web.on("pageerror", (e) => troubles.push(String(e)));
-  const fetched: string[] = [];
-  web.on("request", (r) => fetched.push(new URL(r.url()).pathname));
   await web.goto(url + SITE.slice(1), { waitUntil: "networkidle" });
   // The model and its runtime are large, so they wait for a picture.
-  const heavy = () => fetched.filter((path) => /worker\.js|\.wasm|\.onnx/.test(path)).length;
+  const heavy = () => sent.length;
   assert.equal(heavy(), 0);
   if (shots) await web.screenshot({ path: join(shots, "web-empty.png") });
   const drag = (kind: string) =>
@@ -303,6 +354,13 @@ try {
   assert.ok(heavy() > 0);
   assert.equal(await copied(web, "#copySfen"), GAME.replace(" w ", " b "));
   if (shots) await web.screenshot({ path: join(shots, "web.png") });
+  // On the next visit the browser still has the files, so there is nothing to ask.
+  const before = heavy();
+  await web.reload();
+  await drag("drop");
+  await web.waitForFunction(() => /読み取りました/.test(document.getElementById("progress")!.textContent!), null, { timeout: 30000 });
+  assert.equal(await web.locator("#consent[open]").count(), 0);
+  assert.equal(heavy(), before);
   await web.setViewportSize({ width: 390, height: 800 });
   // The outline follows the picture one frame later.
   await web.waitForFunction(() => document.documentElement.scrollWidth === 390);

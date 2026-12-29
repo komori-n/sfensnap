@@ -3,7 +3,7 @@ import type { Candidate, Corners } from "../vision/board.ts";
 import type { Net } from "../vision/detect.ts";
 import { fromRgba, type Gray } from "../vision/image.ts";
 import { decide, locate, scan, type Scan } from "../vision/read.ts";
-import type { Reply, Request } from "./messages.ts";
+import { PACKED, type Reply, type Request } from "./messages.ts";
 
 ort.env.wasm.wasmPaths = new URL("./ort/", self.location.href).href;
 ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency) : 1;
@@ -22,7 +22,7 @@ async function unpacked(path: string): Promise<ArrayBuffer> {
 async function start(): Promise<ort.InferenceSession> {
   const options = { executionProviders: ["wasm"] };
   if (self.location.protocol === "chrome-extension:") return ort.InferenceSession.create(new URL("./detector.onnx", self.location.href).href, options);
-  const [runtime, model] = await Promise.all(["./ort/ort-wasm-simd-threaded.wasm.gz", "./detector.onnx.gz"].map(unpacked));
+  const [runtime, model] = await Promise.all(PACKED.map(unpacked));
   ort.env.wasm.wasmBinary = runtime;
   return ort.InferenceSession.create(model, options);
 }

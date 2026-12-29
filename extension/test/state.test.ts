@@ -71,6 +71,20 @@ test("choosing the near side settles the board and the hands at once", () => {
   assert.deepEqual(turnAround(turned, false, null).board, state.board);
 });
 
+test("naming the near side after a change keeps labelled hands with their owner", () => {
+  const silver = side({ status: "read", hand: { 銀: 2 }, text: "持駒銀二" });
+  const seen = (flip: boolean, b: Side, w: Side) => fromReading(reading(flip ? "9/9/9/9/9/9/4p4/9/4K4 b - 1" : PROBLEM, { flip, directed: false, sides: { b, w } }));
+  const before = seen(false, gold, silver);
+  const state = setHand(before, "b", { 金: 2 });
+  const labelled = turnAround(state, true, seen(true, gold, silver), true, before);
+  assert.deepEqual(handsOf(labelled), { b: { 金: 2 }, w: { 銀: 2 } });
+  assert.equal(labelled.flip, true);
+  assert.equal(labelled.board[80 - 4]!.owner, "b");
+  // Hands told apart only by where they lie go with the side.
+  const placed = turnAround(state, true, seen(true, silver, gold), true, before);
+  assert.deepEqual(handsOf(placed), { b: { 銀: 2 }, w: { 金: 2 } });
+});
+
 test("a view from gote gives the same position", () => {
   const sfen = "l3k2nl/3+R5/p1pp1pppp/9/9/2P6/P2P1PPPP/2+n2+l3/LN1GK1SN1 b - 1";
   assert.deepEqual(fromReading(reading(sfen, { flip: true })).board, parseSfen(sfen).board);

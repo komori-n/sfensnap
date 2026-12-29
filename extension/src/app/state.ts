@@ -121,18 +121,25 @@ export function handsOf(state: State): Record<Owner, Hand> {
   return { b: b.hand, w: Object.fromEntries(Object.entries(left).filter(([, n]) => n > 0)) };
 }
 
-/** The user names the side at the bottom; `read` is the diagram read that way. */
-export function turnAround(state: State, flip: boolean, read: State | null): State {
-  if (read) return { ...read, directed: true, turn: state.turn, turnNote: state.turnNote, turnKnown: state.turnKnown };
+/**
+ * The user names the side at the bottom; `read` is the diagram read that way.
+ *
+ * With `edited` the user's own changes stay. `before` is what was read the
+ * other way: hands that the diagram labels are the same in both readings.
+ */
+export function turnAround(state: State, flip: boolean, read: State | null, edited = !read, before: State | null = null): State {
+  if (read && !edited) return { ...read, directed: true, turn: state.turn, turnNote: state.turnNote, turnKnown: state.turnKnown };
   if (flip === state.flip) return { ...state, directed: true };
   const swap = (p: Piece | null) => p && { ...p, owner: other(p.owner) };
+  const raw = ({ hands: { b, w } }: State) => JSON.stringify([b, w].map((h) => [h.status, KINDS.map((k) => h.hand[k] ?? 0)]));
+  const labelled = !!read && !!before && before.flip !== read.flip && raw(before) === raw(read);
   return {
     ...state,
     flip,
     directed: true,
     board: [...state.board].reverse().map(swap),
     doubts: new Set([...state.doubts].map((i) => 80 - i)),
-    hands: { b: withoutRest(state.hands.w), w: withRest(state.hands.b) },
+    hands: labelled ? state.hands : { b: withoutRest(state.hands.w), w: withRest(state.hands.b) },
   };
 }
 

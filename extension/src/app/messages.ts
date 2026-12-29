@@ -33,5 +33,11 @@ export interface Shot {
   about: string;
 }
 
-export const SHOT = "shot";
+/** Starts the key of each shot, so that shots from several tabs keep apart. */
+export const SHOT = "shot-";
+/** Opens the page when a shot was too large to hand over. */
+export const LOST = "lost";
 export type Picked = { type: "picked"; shot: Shot } | { type: "again" };
+
+/** The large files that the page for the web downloads: the runtime and the model. */
+export const PACKED = ["./ort/ort-wasm-simd-threaded.wasm.gz", "./detector.onnx.gz"];

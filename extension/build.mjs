@@ -7,9 +7,9 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { gzipSync } from "node:zlib";
 import { build } from "esbuild";
 
-const shared = { bundle: true, target: "chrome120", minify: true, legalComments: "none", logLevel: "warning" };
+const shared = { bundle: true, target: "chrome123", minify: true, legalComments: "none", logLevel: "warning" };
 /** Keeps the parts of a page meant for one edition. */
-const only = (html, edition) => html.replace(/ *<!-- (extension|web) -->\n([\s\S]*?) *<!-- \/\1 -->\n/g, (_, name, part) => (name === edition ? part : ""));
+const only = (html, edition) => html.replace(/ *<!-- (extension|web) -->\r?\n([\s\S]*?) *<!-- \/\1 -->\r?\n/g, (_, name, part) => (name === edition ? part : ""));
 
 for (const [edition, dist] of [["extension", "dist"], ["web", "dist-web"]]) {
   rmSync(dist, { recursive: true, force: true });
@@ -23,7 +23,8 @@ for (const [edition, dist] of [["extension", "dist"], ["web", "dist-web"]]) {
     // The runtime loads its own files, which must not come from another server.
     conditions: ["onnxruntime-web-use-extern-wasm"],
   });
-  for (const file of ["app.css", "icon32.png", "icon128.png", "THIRD_PARTY.txt"]) cpSync(`static/${file}`, `${dist}/${file}`);
+  for (const file of ["app.css", "icon32.png", "icon128.png", "THIRD_PARTY.txt", "ONNXRUNTIME_NOTICES.txt"]) cpSync(`static/${file}`, `${dist}/${file}`);
+  cpSync("../LICENSE", `${dist}/LICENSE.txt`);
   for (const [from, to] of [["app.html", edition === "web" ? "index.html" : "app.html"], ["privacy.html", "privacy.html"]])
     writeFileSync(`${dist}/${to}`, only(readFileSync(`static/${from}`, "utf8"), edition));
   if (edition === "web") cpSync("../store/banner.png", `${dist}/banner.png`);

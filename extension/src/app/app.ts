@@ -2,7 +2,7 @@ import type { Candidate, Corners } from "../vision/board.ts";
 import { BASE, PIECES } from "../vision/chars.ts";
 import type { Point } from "../vision/image.ts";
 import { KINDS, toKif, toSfen, type Owner, type Piece } from "../shogi/position.ts";
-import { SHOT, type Reply, type Request, type Shot } from "./messages.ts";
+import { LOST, PACKED, SHOT, type Reply, type Request, type Shot } from "./messages.ts";
 import {
   MOST, acceptBoard, acceptHand, blankState, fromReading, handsOf, hints, issues, missing, setHand, setSquare, setTurn, swapHands, takeMissing, toPosition,
   turnAround, type State,
@@ -28,8 +28,12 @@ type Area = [x: number, y: number, w: number, h: number];
 let area: Area = [0, 0, 0, 0];
 /** Whether the user is choosing that part anew. */
 let trimming = false;
-/** Whether the user changed what was read, which a new reading would undo. */
+/** Whether the user changed the board or a hand, which a new reading would undo. */
 let edited = false;
+/** The position as it was read, before any change. */
+let asRead: State | null = null;
+/** Readings under way, during which nothing can be changed or copied. */
+let busy = 0;
 
 function ask(request: Omit<Request, "id">): Promise<Reply | null> {
   const id = ++serial;
@@ -62,26 +66,42 @@ const progress = (text: string) => void ($("progress").textContent = text);
 async function show(request: Omit<Request, "id">) {
   progress(ready || location.protocol === "chrome-extension:" ? "読み取っています…" : "データをダウンロードして読み取っています…");
   document.body.setAttribute("aria-busy", "true");
+  busy++;
+  $("result").inert = true;
   try {
     const reply = await ask(request);
     if (!reply) return;
     ({ boards, corners } = reply);
     state = reply.reading ? fromReading(reply.reading, about) : blankState();
+    asRead = reply.reading ? state : null;
     edited = false;
     progress(reply.reading ? "読み取りました。元の図と見比べてからコピーしてください" : "盤が見つかりません。元の図で盤を囲むようにドラッグするか、下の盤に入力してください");
     draw();
   } catch (error) {
     progress(`読み取れませんでした: ${(error as Error).message}`);
   } finally {
-    document.body.removeAttribute("aria-busy");
+    if (!--busy) {
+      document.body.removeAttribute("aria-busy");
+      $("result").inert = false;
+    }
   }
 }
 
+/** Whether the browser still has the model from an earlier visit in its own cache. */
+async function cached(): Promise<boolean> {
+  const has = async (path: string) => {
+    const response = await fetch(path, { cache: "only-if-cached", mode: "same-origin" });
+    void response.body?.cancel();
+    return response.ok;
+  };
+  return (await Promise.all(PACKED.map((path) => has(path).catch(() => false)))).every(Boolean);
+}
+
 /** Asks before the first picture makes the page download the model. */
-function agree(): Promise<boolean> {
+async function agree(): Promise<boolean> {
   const dialog = $<HTMLDialogElement>("consent");
-  if (agreed) return Promise.resolve(true);
-  if (dialog.open) return Promise.resolve(false);
+  if (agreed ||= await cached()) return true;
+  if (dialog.open) return false;
   dialog.returnValue = "";
   dialog.showModal();
   return new Promise((resolve) => dialog.addEventListener("close", () => resolve((agreed = dialog.returnValue === "yes")), { once: true }));
@@ -137,9 +157,9 @@ function trim(on: boolean) {
   drawOverlay();
 }
 
-function change(next: State) {
+function change(next: State, touched = true) {
   state = next;
-  edited = true;
+  edited ||= touched;
   draw();
 }
 
@@ -223,8 +243,7 @@ function drawBoard({ board, doubts, flip }: State) {
   if (focused) document.querySelector<HTMLElement>(`[data-square="${focused}"]`)?.focus();
 }
 
-function drawHand(current: State, owner: Owner, open: boolean) {
-  const box = $(owner === "b" ? "handB" : "handW");
+function handTitle(current: State, owner: Owner, open: boolean) {
   const { status, note } = current.hands[owner];
   const hand = handsOf(current)[owner];
   const title = document.createElement("div");
@@ -237,6 +256,13 @@ function drawHand(current: State, owner: Owner, open: boolean) {
   const left = missing(current);
   if (status === "rest") title.append(button("なしにする", () => change(setHand(state!, owner, {})), `${who(owner)}の持ち駒をなしにする`));
   if (Object.keys(left).length) title.append(button("残り全部を加える", () => change(takeMissing(state!, owner))));
+  return title;
+}
+
+function drawHand(current: State, owner: Owner, open: boolean) {
+  const box = $(owner === "b" ? "handB" : "handW");
+  const hand = handsOf(current)[owner];
+  const title = handTitle(current, owner, open);
   const kinds = document.createElement("div");
   kinds.className = "kinds";
   for (const k of KINDS) {
@@ -248,10 +274,12 @@ function drawHand(current: State, owner: Owner, open: boolean) {
     const count = Object.assign(document.createElement("input"), { type: "number", min: "0", max: String(MOST), value: String(n), ariaLabel: `${k}の枚数` });
     // Replacing this editor while it is in use would swallow the next click.
     count.oninput = () => {
+      if (Number(count.value) > MOST) count.value = String(MOST);
       state = set(Math.max(0, Math.trunc(Number(count.value)) || 0));
       edited = true;
       box.classList.remove("open");
       kind.classList.toggle("none", !Number(count.value));
+      box.querySelector(".title")!.replaceWith(handTitle(state, owner, false));
       const rival = owner === "b" ? "w" : "b";
       drawHand(state, rival, issues(state).some((i) => i.field === rival));
       drawSwap(state);
@@ -380,9 +408,18 @@ function watchOverlay() {
 
 async function turn(flip: boolean) {
   // Labels in the diagram keep their owner whichever way it is seen.
-  const reply = edited ? null : await ask({ view: flip });
-  if (!state) return;
-  state = turnAround(state, flip, reply?.reading ? fromReading(reply.reading, about) : null);
+  let reply: Reply | null = null;
+  try {
+    reply = asRead && (await ask({ view: flip }));
+  } catch (error) {
+    progress(`読み取れませんでした: ${(error as Error).message}`);
+    return draw();
+  }
+  // A newer request takes over.
+  if (!state || (asRead && !reply)) return;
+  const read = reply?.reading ? fromReading(reply.reading, about) : null;
+  state = turnAround(state, flip, read, edited || !read, asRead);
+  if (read) asRead = read;
   draw();
 }
 
@@ -395,7 +432,7 @@ async function copy(text: string, what: string) {
 function watchControls() {
   for (const input of document.querySelectorAll<HTMLInputElement>("input[name=view]")) input.onchange = () => void turn(input.value === "w");
   // A click also confirms the turn that is already chosen.
-  for (const input of document.querySelectorAll<HTMLInputElement>("input[name=turn]")) input.onclick = () => change(setTurn(state!, input.value as Owner));
+  for (const input of document.querySelectorAll<HTMLInputElement>("input[name=turn]")) input.onclick = () => change(setTurn(state!, input.value as Owner), false);
   $("swapHands").onclick = () => change(swapHands(state!));
   $("acceptBoard").onclick = () => change(acceptBoard(state!));
   $("copySfen").onclick = () => void copy(toSfen(toPosition(state!)), "SFEN");
@@ -436,9 +473,12 @@ function watchControls() {
 
 watchOverlay();
 watchControls();
-if (location.hash === `#${SHOT}`) {
+const key = location.hash.slice(1);
+if (key === LOST) progress("画像が大きすぎて受け取れませんでした。画像を保存して、このタブにドロップしてください");
+else if (key.startsWith(SHOT) && location.protocol === "chrome-extension:") {
   history.replaceState(null, "", location.pathname);
-  const { [SHOT]: shot } = await chrome.storage.session.get<{ [SHOT]?: Shot }>(SHOT);
-  await chrome.storage.session.remove(SHOT);
+  const { [key]: shot } = await chrome.storage.session.get<Record<string, Shot | undefined>>(key);
+  await chrome.storage.session.remove(key);
   if (shot) await load(await (await fetch(shot.image)).blob(), shot.near ?? undefined, shot.about, shot.crop);
+  else progress("画像を受け取れませんでした。もう一度撮影してください");
 }
