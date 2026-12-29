@@ -101,10 +101,11 @@ let picture: Uint8Array = new Uint8Array();
 const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".wasm": "application/wasm", ".png": "image/png", ".txt": "text/plain" };
 /** The page for the web lies in a directory of its server, as on GitHub Pages. */
 const SITE = "/sfensnap/";
+let broken = false;
 const server = createServer((request, response) => {
   if (!request.url!.startsWith(SITE)) return serve(request.url!, response);
   const file = join(root, "dist-web", request.url!.slice(SITE.length) || "index.html");
-  if (!existsSync(file)) return response.writeHead(404).end();
+  if (!existsSync(file) || (broken && file.endsWith(".onnx.gz"))) return response.writeHead(404).end();
   response.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" }).end(readFileSync(file));
 }).listen(0, "127.0.0.1");
 const serve = (path: string, response: ServerResponse) => void response.end(path === "/font.ttf" ? readFileSync(font) : path === "/game.png" ? picture : path === "/" ? PAGE : "");
@@ -280,6 +281,21 @@ try {
   await drag("dragover");
   assert.equal(await web.locator("body.over").count(), 1);
   const began = Date.now();
+  await drag("drop");
+  // The page asks before it downloads anything, and takes no for an answer.
+  await web.waitForSelector("#consent[open]");
+  if (shots) await web.screenshot({ path: join(shots, "web-consent.png") });
+  await web.click("#consent >> text=やめる");
+  await web.waitForSelector("#empty");
+  assert.equal(heavy(), 0);
+  // A download that fails is tried again with the next picture, without asking.
+  broken = true;
+  await drag("drop");
+  await web.click("#consent .main");
+  await web.waitForFunction(() => /読み取れませんでした/.test(document.getElementById("progress")!.textContent!), null, { timeout: 30000 });
+  broken = false;
+  troubles.length = 0;
+  await web.evaluate(() => (document.getElementById("empty")!.hidden = false));
   await drag("drop");
   assert.equal(await web.locator("body.over").count(), 0);
   await web.waitForFunction(() => /読み取りました/.test(document.getElementById("progress")!.textContent!), null, { timeout: 30000 });

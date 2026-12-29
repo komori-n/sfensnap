@@ -20,6 +20,9 @@
     </header>
     <main>
       <section id="empty">
+        <!-- web -->
+        <img class="banner" src="banner.png" width="1280" height="440" alt="将棋の局面図を読み取って SFEN・KIF に" />
+        <!-- /web -->
         <p class="lead">将棋の局面図の画像を読み取り SFEN や KIF に変換します。</p>
         <ol>
           <!-- extension -->
@@ -74,14 +77,27 @@
         <div id="handB" class="hand" role="group" aria-label="先手の持ち駒"></div>
         <ul id="issues" aria-live="polite"></ul>
         <div id="output">
+          <code id="sfen"></code>
           <button id="copySfen" type="button">SFENをコピー</button>
           <button id="copyKif" type="button">KIFをコピー</button>
           <button id="saveKif" type="button">.kifuを保存</button>
           <output id="copied"></output>
         </div>
-        <code id="sfen"></code>
       </section>
     </main>
+    <!-- web -->
+    <dialog id="consent" aria-labelledby="consentTitle">
+      <form method="dialog">
+        <h2 id="consentTitle">読み取り用のデータをダウンロードします</h2>
+        <p>画像を読み取るためのモデルとプログラムを、最初に一度だけダウンロードします。大きさは約8MBです。</p>
+        <p>画像は外部へ送信しません。</p>
+        <p class="actions">
+          <button value="no">やめる</button>
+          <button value="yes" class="main" autofocus>ダウンロードして読み取る</button>
+        </p>
+      </form>
+    </dialog>
+    <!-- /web -->
     <dialog id="palette" aria-label="駒を選ぶ"></dialog>
   </body>
 </html>

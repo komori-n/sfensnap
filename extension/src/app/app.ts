@@ -13,6 +13,10 @@ const SVG = "http://www.w3.org/2000/svg";
 
 /** Started by the first picture, since on the web it downloads the model. */
 let worker: Worker | null = null;
+/** Whether the model has loaded, after which errors come from the picture. */
+let ready = false;
+/** The extension brings the model along. */
+let agreed = location.protocol === "chrome-extension:";
 let serial = 0;
 let state: State | null = null;
 let boards: Candidate[] = [];
@@ -32,12 +36,22 @@ function ask(request: Omit<Request, "id">): Promise<Reply | null> {
   const current = (worker ??= new Worker("worker.js", { type: "module" }));
   current.postMessage({ ...request, id });
   return new Promise((resolve, reject) => {
+    const fail = (reason: string) => {
+      // A failed download is tried again with the next picture.
+      if (!ready && worker === current) {
+        current.terminate();
+        worker = null;
+      }
+      reject(new Error(reason));
+    };
+    current.addEventListener("error", () => fail("データを読み込めませんでした"), { once: true });
     const listen = ({ data }: MessageEvent<Reply>) => {
       if (data.id !== id) return;
       current.removeEventListener("message", listen);
-      if (data.error) reject(new Error(data.error));
+      if (data.error) return fail(data.error);
+      ready ||= !!data.reading;
       // A newer picture has replaced this one.
-      else resolve(id === serial ? data : null);
+      resolve(id === serial ? data : null);
     };
     current.addEventListener("message", listen);
   });
@@ -46,7 +60,7 @@ function ask(request: Omit<Request, "id">): Promise<Reply | null> {
 const progress = (text: string) => void ($("progress").textContent = text);
 
 async function show(request: Omit<Request, "id">) {
-  progress(worker || location.protocol === "chrome-extension:" ? "読み取っています…" : "読み取っています…（初回は読み取り用のデータをダウンロードします）");
+  progress(ready || location.protocol === "chrome-extension:" ? "読み取っています…" : "データをダウンロードして読み取っています…");
   document.body.setAttribute("aria-busy", "true");
   try {
     const reply = await ask(request);
@@ -63,9 +77,20 @@ async function show(request: Omit<Request, "id">) {
   }
 }
 
+/** Asks before the first picture makes the page download the model. */
+function agree(): Promise<boolean> {
+  const dialog = $<HTMLDialogElement>("consent");
+  if (agreed) return Promise.resolve(true);
+  if (dialog.open) return Promise.resolve(false);
+  dialog.returnValue = "";
+  dialog.showModal();
+  return new Promise((resolve) => dialog.addEventListener("close", () => resolve((agreed = dialog.returnValue === "yes")), { once: true }));
+}
+
 async function load(blob: Blob, near?: Point, text = "", crop?: Area) {
   const bitmap = await createImageBitmap(blob).catch(() => null);
   if (!bitmap) return progress("画像として開けませんでした");
+  if (!(await agree())) return;
   about = text;
   const canvas = document.createElement("canvas");
   // A page seldom has more pixels; larger pictures gain nothing from them.

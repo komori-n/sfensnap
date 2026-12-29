@@ -4,6 +4,7 @@
  */
 
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
 import { build } from "esbuild";
 
 const shared = { bundle: true, target: "chrome120", minify: true, legalComments: "none", logLevel: "warning" };
@@ -25,8 +26,12 @@ for (const [edition, dist] of [["extension", "dist"], ["web", "dist-web"]]) {
   for (const file of ["app.css", "icon32.png", "icon128.png", "THIRD_PARTY.txt"]) cpSync(`static/${file}`, `${dist}/${file}`);
   for (const [from, to] of [["app.html", edition === "web" ? "index.html" : "app.html"], ["privacy.html", "privacy.html"]])
     writeFileSync(`${dist}/${to}`, only(readFileSync(`static/${from}`, "utf8"), edition));
-  cpSync("../model/detector.onnx", `${dist}/detector.onnx`);
-  for (const kind of ["mjs", "wasm"]) cpSync(`node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.${kind}`, `${dist}/ort/ort-wasm-simd-threaded.${kind}`);
+  if (edition === "web") cpSync("../store/banner.png", `${dist}/banner.png`);
+  const ort = "ort-wasm-simd-threaded";
+  cpSync(`node_modules/onnxruntime-web/dist/${ort}.mjs`, `${dist}/ort/${ort}.mjs`);
+  for (const [from, to] of [["../model/detector.onnx", "detector.onnx"], [`node_modules/onnxruntime-web/dist/${ort}.wasm`, `ort/${ort}.wasm`]])
+    if (edition === "web") writeFileSync(`${dist}/${to}.gz`, gzipSync(readFileSync(from), { level: 9 }));
+    else cpSync(from, `${dist}/${to}`);
 }
 await build({ ...shared, outdir: "dist", entryPoints: ["src/app/select.ts"], format: "iife" });
 cpSync("static/manifest.json", "dist/manifest.json");

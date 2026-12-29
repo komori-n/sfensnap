@@ -8,7 +8,28 @@ import type { Reply, Request } from "./messages.ts";
 ort.env.wasm.wasmPaths = new URL("./ort/", self.location.href).href;
 ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency) : 1;
 
-const session = ort.InferenceSession.create(new URL("./detector.onnx", self.location.href).href, { executionProviders: ["wasm"] });
+/** The web edition keeps its large files compressed, whatever its server does. */
+async function unpacked(path: string): Promise<ArrayBuffer> {
+  const response = await fetch(new URL(path, self.location.href));
+  if (!response.ok) throw new Error(`${path}: ${response.status}`);
+  const packed = await response.arrayBuffer();
+  // Some servers have the browser unpack such files on the way.
+  const [a, b] = new Uint8Array(packed);
+  if (a !== 0x1f || b !== 0x8b) return packed;
+  return new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+}
+
+async function start(): Promise<ort.InferenceSession> {
+  const options = { executionProviders: ["wasm"] };
+  if (self.location.protocol === "chrome-extension:") return ort.InferenceSession.create(new URL("./detector.onnx", self.location.href).href, options);
+  const [runtime, model] = await Promise.all(["./ort/ort-wasm-simd-threaded.wasm.gz", "./detector.onnx.gz"].map(unpacked));
+  ort.env.wasm.wasmBinary = runtime;
+  return ort.InferenceSession.create(model, options);
+}
+
+const session = start();
+// Whoever asks for a reading hears of a failure.
+session.catch(() => {});
 
 const net: Net = async ({ w, h, d }) => {
   const { maps } = await (await session).run({ image: new ort.Tensor("float32", Float32Array.from(d), [1, 1, h, w]) });
