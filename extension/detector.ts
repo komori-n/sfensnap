@@ -40,7 +40,8 @@ export function compile(model: string | URL): Uint8Array<ArrayBuffer> {
     const [raw, out] = ["weights", "net.wasm"].map((name) => join(work, name));
     writeFileSync(raw, weights(readFileSync(model)));
     const flags = ["--edition=2021", "--crate-type=cdylib", "--target=wasm32-unknown-unknown", "-Copt-level=3", "-Cpanic=abort", "-Cstrip=symbols", "-Ctarget-feature=+simd128"];
-    execFileSync("rustc", [...flags, fileURLToPath(new URL("src/vision/net.rs", import.meta.url)), "-o", out], { stdio: "inherit", env: { ...process.env, WEIGHTS: raw } });
+    // Named from its own directory, so that the program does not tell where it was built.
+    execFileSync("rustc", [...flags, "net.rs", "-o", out], { cwd: fileURLToPath(new URL("src/vision", import.meta.url)), stdio: "inherit", env: { ...process.env, WEIGHTS: raw } });
     return readFileSync(out);
   } finally {
     rmSync(work, { recursive: true, force: true });
