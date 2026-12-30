@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "sfensnap",
   "description": "将棋の局面図の画像を読み取り SFEN や KIF に変換します。取得画像は外部へ送信しません。",
-  "version": "0.5.0",
+  "version": "0.1.0",
   "minimum_chrome_version": "123",
   "permissions": ["activeTab", "scripting", "storage"],
   "background": { "service_worker": "background.js", "type": "module" },
