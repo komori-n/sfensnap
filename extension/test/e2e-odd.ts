@@ -222,8 +222,6 @@ const steps: [string, () => Promise<void>][] = [
     await web.goto(url + SITE.slice(1));
     fault.broken = true;
     await put("a.png");
-    await web.waitForSelector("#consent[open]");
-    await web.click("#consent .main");
     await put("b.png");
     await settled(web);
     assert.match((await web.textContent("#progress"))!, /読み込めませんでした/);

@@ -211,17 +211,9 @@ try {
   await drag("dragover");
   assert.equal(await web.locator("body.over").count(), 1);
   const began = Date.now();
-  await drag("drop");
-  // The page asks before it downloads anything, and takes no for an answer.
-  await web.waitForSelector("#consent[open]");
-  if (shots) await web.screenshot({ path: join(shots, "web-consent.png") });
-  await web.click("#consent >> text=やめる");
-  await web.waitForSelector("#empty");
-  assert.equal(heavy(), 0);
-  // A download that fails is tried again with the next picture, without asking.
+  // A download that fails is tried again with the next picture.
   fault.broken = true;
   await drag("drop");
-  await web.click("#consent .main");
   await web.waitForFunction(() => /読み取れませんでした/.test(document.getElementById("progress")!.textContent!), null, { timeout: 30000 });
   fault.broken = false;
   troubles.length = 0;
@@ -233,12 +225,11 @@ try {
   assert.ok(heavy() > 0);
   assert.equal(await copied(web, "#copySfen"), GAME.replace(" w ", " b "));
   if (shots) await web.screenshot({ path: join(shots, "web.png") });
-  // On the next visit the browser still has the files, so there is nothing to ask.
+  // On the next visit the browser still has the files.
   const before = heavy();
   await web.reload();
   await drag("drop");
   await web.waitForFunction(() => /読み取りました/.test(document.getElementById("progress")!.textContent!), null, { timeout: 30000 });
-  assert.equal(await web.locator("#consent[open]").count(), 0);
   assert.equal(heavy(), before);
   await web.setViewportSize({ width: 390, height: 800 });
   // The outline follows the picture one frame later.

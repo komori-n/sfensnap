@@ -15,7 +15,7 @@ npm run build
 
 `dist/` に拡張、`dist-web/` にウェブ版ができます。どちらにも、モデル `model/detector.onnx` の重みと計算のプログラムを1つの WebAssembly にまとめて入れます。
 
-Chrome の `chrome://extensions` でデベロッパーモードを有効にし、「パッケージ化されていない拡張機能を読み込む」から `extension/dist` を選びます。ウェブ版は静的なファイルだけなので、`dist-web/` を任意の HTTP サーバーで配信すれば動きます。初めて画像を入れたときに確認を出し、同意があれば約4MBのデータをダウンロードします。`main` への push では、GitHub Actions が GitHub Pages に公開します。
+Chrome の `chrome://extensions` でデベロッパーモードを有効にし、「パッケージ化されていない拡張機能を読み込む」から `extension/dist` を選びます。ウェブ版は静的なファイルだけなので、`dist-web/` を任意の HTTP サーバーで配信すれば動きます。初めて画像を入れたときに、約4MBのデータをダウンロードします。`main` への push では、GitHub Actions が GitHub Pages に公開します。
 
 ## 拡張の使い方
 

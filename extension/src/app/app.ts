@@ -15,8 +15,6 @@ const SVG = "http://www.w3.org/2000/svg";
 let worker: Worker | null = null;
 /** Whether the model has loaded, after which errors come from the picture. */
 let ready = false;
-/** The extension brings the model along. */
-let agreed = location.protocol === "chrome-extension:";
 let serial = 0;
 let state: State | null = null;
 let boards: Candidate[] = [];
@@ -106,33 +104,9 @@ async function show(request: Omit<Request, "id">) {
   }
 }
 
-/** Whether the browser still has the model from an earlier visit in its own cache. */
-async function cached(): Promise<boolean> {
-  const response = await fetch(files.detector, { cache: "only-if-cached", mode: "same-origin" }).catch(() => null);
-  void response?.body?.cancel();
-  return !!response?.ok;
-}
-
-/** Asks before the first picture makes the page download the model. */
-async function agree(): Promise<boolean> {
-  const dialog = $<HTMLDialogElement>("consent");
-  if (agreed ||= await cached()) return true;
-  if (!dialog.open) {
-    dialog.returnValue = "";
-    dialog.showModal();
-  }
-  return new Promise((resolve) => dialog.addEventListener("close", () => resolve((agreed = dialog.returnValue === "yes")), { once: true }));
-}
-
-/** Pictures received so far. */
-let loads = 0;
-
 async function load(blob: Blob, near?: Point, text = "", crop?: Area) {
   const bitmap = await createImageBitmap(blob).catch(() => null);
   if (!bitmap) return progress("画像として開けませんでした");
-  const turn = ++loads;
-  // Only the last of several pictures counts.
-  if (!(await agree()) || turn !== loads) return;
   undo = null;
   state = null;
   about = text;

@@ -44,8 +44,8 @@ footer a { color: var(--accent); }
 button, .file { font: inherit; padding: 0.3rem 0.8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); color: inherit; cursor: pointer; }
 button:hover:enabled { border-color: var(--accent); }
 header .file { border-color: #5ce1ff; background: #071737; color: #fff; }
-#copySfen, #copyKif, button.main { border-color: #1450b8; background: #1450b8; color: #fff; font-weight: 600; }
-#copySfen:hover, #copyKif:hover, button.main:hover { background: #0d3f96; }
+#copySfen, #copyKif { border-color: #1450b8; background: #1450b8; color: #fff; font-weight: 600; }
+#copySfen:hover, #copyKif:hover { background: #0d3f96; }
 button:disabled { opacity: 0.45; cursor: default; }
 button:focus-visible, .file:focus-within, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
 .file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
@@ -78,9 +78,6 @@ fieldset.open, .hand.open { border-color: var(--alert); box-shadow: 0 0 0 2px va
 #sfen { width: 100%; padding: 0.3rem 0.5rem; font-size: 0.75rem; border-radius: 6px; background: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; user-select: all; }
 #sfen:empty { display: none; }
 .banner { display: block; width: calc(100% + 4rem); height: auto; margin: -1.5rem -2rem 1.2rem; max-width: none; border-radius: 6px 6px 0 0; }
-#consent { max-width: 30rem; border: 1px solid var(--accent); border-radius: 10px; padding: 1.2rem 1.4rem; }
-#consent::backdrop { background: rgb(7 23 55 / 60%); }
-#consent .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; margin-bottom: 0; }
 #palette { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; }
 #palette .row { display: grid; grid-template-columns: 3rem repeat(8, 2.4rem); gap: 0.2rem; align-items: center; margin-bottom: 0.3rem; }
 #palette .row button { padding: 0.2rem 0; font-size: 1.2rem; }
