@@ -12,6 +12,7 @@
 | プライバシーポリシー | https://komori-n.github.io/sfensnap/privacy.html |
 | スクリーンショット | `store/1-pick.png`、`store/2-confirm.png`、`store/3-problem.png`（1280×800） |
 | プロモーション画像（小） | `store/promo.png`（440×280） |
+| マーキー プロモーション タイル | `store/marquee.png`（1400×560） |
 
 ## 詳細な説明
 
