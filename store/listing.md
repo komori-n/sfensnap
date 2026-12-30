@@ -8,6 +8,7 @@
 | 概要 | 将棋の局面図の画像を読み取り SFEN や KIF に変換します。取得画像は外部へ送信しません。 |
 | カテゴリ | ツール |
 | 言語 | 日本語 |
+| ストアのページ | https://chromewebstore.google.com/detail/jadamdodcgkcnfnbihgjdjindcghnold |
 | ウェブサイト | https://komori-n.github.io/sfensnap/ |
 | プライバシーポリシー | https://komori-n.github.io/sfensnap/privacy.html |
 | スクリーンショット | `store/1-pick.png`、`store/2-confirm.png`、`store/3-problem.png`（1280×800） |

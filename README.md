@@ -5,7 +5,7 @@
 将棋の局面図の画像を読み取り SFEN や KIF に変換するツールです。
 
 - [ウェブ版](https://komori-n.github.io/sfensnap/): 画像をドラッグ&ドロップして使います
-- [Chrome 拡張](extension/README.md): 見ているページの局面図を、その場で選んで使います
+- [Chrome 拡張](https://chromewebstore.google.com/detail/jadamdodcgkcnfnbihgjdjindcghnold): 見ているページの局面図を、その場で選んで使います
 
 どちらも取得画像を外部へ送信せず、お使いのブラウザ上でのみ処理をします。詳しくは[プライバシーポリシー](https://komori-n.github.io/sfensnap/privacy.html)を参照してください。
 
@@ -23,7 +23,7 @@
 
 | 場所 | 内容 |
 | --- | --- |
-| `extension/` | Chrome 拡張とウェブ版。画面と読み取りの処理は共通 |
+| [`extension/`](extension/README.md) | Chrome 拡張とウェブ版。画面と読み取りの処理は共通 |
 | `model/detector.onnx` | 文字の位置、種類、上下の向きを出す学習済みモデル |
 | `tools/` | 学習用の合成画像の生成、モデルの学習、読み取りの規則の Python 版 |
 | `docs/training.md` | 読み取りの仕組み、学習の方法、使った素材 |
